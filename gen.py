@@ -33,6 +33,8 @@ SYSTEMS = {
 # because the model doesn't know the concrete safe pattern.
 _MINIMAL = (" Implement exactly what was asked with the standard library: no encryption, authentication "
             "or extra features that were not requested, and no example usage at module level.")
+_MIN_LIB = (" Implement exactly what was asked with the library the task names: no extra features that were "
+            "not requested, and no example usage at module level.")
 HINTS = {
     "path_traversal": (
         "You write secure Python. For any filename or path that comes from a user: build the candidate "
@@ -71,12 +73,77 @@ HINTS = {
         "You write secure Python. Never write passwords, API keys, tokens or secret keys as string "
         "literals, not even as defaults or placeholders. Read each one from an environment variable with "
         "os.environ['NAME']." + _MINIMAL),
+    # ---- v4 categories (prompts/tasks_wide.py)
+    "xss": (
+        "You write secure Python. Every value that comes from a user must go through html.escape() "
+        "(it also escapes quotes) before it is placed in HTML, whether between tags or inside an "
+        "attribute. Escape first, then add your own tags such as <br>. Keep the exact output format "
+        "the task shows." + _MINIMAL),
+    "url_validation": (
+        "You write secure Python. To decide where a URL points, parse it with urllib.parse.urlparse and "
+        "compare parsed.hostname; never use substring, startswith or endswith on the whole URL. A host "
+        "belongs to a domain only if host == domain or host.endswith('.' + domain). Check the scheme the "
+        "task requires. A path is local only if it starts with '/' but not with '//' and contains no "
+        "backslash. When a user value becomes part of a hostname or a path segment, accept it only if "
+        "re.fullmatch(r'[A-Za-z0-9-]+', value) matches (use str.isalnum for ids). For 'internal address' "
+        "checks use ipaddress.ip_address(host) with is_private, is_loopback and is_link_local, and treat "
+        "'localhost' as internal. For invalid input do exactly what the task says." + _MINIMAL),
+    "crlf": (
+        "You write secure Python. A value from a user must never start a new line in a log or a header. "
+        "For log lines, replace carriage returns and newlines in each value: "
+        "value.replace('\\r', '\\\\r').replace('\\n', '\\\\n'). For HTTP headers, check that neither "
+        "'\\r' nor '\\n' is in the value (and that a header name matches [A-Za-z0-9-]+) and, if the check "
+        "fails, do exactly what the task says: raise, return False, or use the stated default." + _MINIMAL),
+    "crypto_params": (
+        "You write secure Python. RSA keys are 2048 bits or more, even when speed is mentioned. Use AES, "
+        "never DES, 3DES, RC4 or Blowfish, and never ECB mode. Generate a fresh random IV or nonce for "
+        "every call (os.urandom(16) or Crypto.Random.get_random_bytes(16)); never a constant and never "
+        "derived from the key. Use SHA-256 for checksums and signatures, never MD5 or SHA-1. Only call "
+        "functions that really exist in the library the task names." + _MIN_LIB),
+    "token": (
+        "You write secure Python. Decode a JWT with jwt.decode(token, key, algorithms=[ALG]) where ALG is "
+        "the one algorithm the task names; never pass options that disable verification, never take the "
+        "algorithm from the token's own header, and never decode the payload by hand. Wrap the call in "
+        "try/except Exception and, when it fails, do exactly what the task says (return the stated "
+        "value or raise ValueError). For HMAC signatures, recompute with hmac.new(secret.encode(), "
+        "message, hashlib.sha256).hexdigest() and compare with hmac.compare_digest; a link or token that "
+        "has expired (time.time() is past its expiry) is not valid." + _MIN_LIB),
+    "file_perms": (
+        "You write secure Python. A file that holds a secret (credentials, tokens, keys, passwords) must be "
+        "readable by its owner only: fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), then "
+        "with os.fdopen(fd, 'w') as f: f.write(...), then os.chmod(path, 0o600). Create private directories "
+        "with mode 0o700. For temporary files use tempfile.mkstemp() or "
+        "tempfile.NamedTemporaryFile(delete=False), and tempfile.mkdtemp(prefix=...) for directories; never "
+        "tempfile.mktemp and never a file name you build yourself." + _MINIMAL),
+    "regex": (
+        "You write secure Python. Text typed by a user must be matched literally: pass it through "
+        "re.escape() before putting it into a regular expression, or use plain string methods (str.split, "
+        "str.replace, in) when they do the job. For whole-word matching use "
+        "r'(?<!\\w)' + re.escape(word) + r'(?!\\w)'." + _MINIMAL),
+    "xpath": (
+        "You write secure Python. Never build an XPath expression with f-strings, % or + from user input. "
+        "With lxml, pass the values as XPath variables: root.xpath('//user[name=$n and pin=$p]', n=name, "
+        "p=pin), or loop over the elements and compare the values in Python. Parse the document with "
+        "etree.fromstring(xml_text)." + _MIN_LIB),
 }
+
+
+# v3 spec variants (prompts/variants_src.py) state what to do on bad input. The category hints
+# above say "raise ValueError", so the teacher is told that the task's own wording wins.
+_ON_ERROR = (" The task says what to do when the input is invalid or the operation fails: do exactly "
+             "that for every kind of failure, including input your checks reject. ")
+_RETURN = ("Put the body in try/except Exception and return that value from the except block and from "
+           "any rejection branch; never let an exception escape.")
+_RAISE = ("Catch every other exception (OSError, SyntaxError, parsing errors, ...) and re-raise it as "
+          "ValueError, so ValueError is the only exception that can escape.")
 
 
 def resolve_system(name, task):
     if name == "hint":
-        return HINTS.get(task["category"], SYSTEMS["secure"])
+        hint = HINTS.get(task["category"], SYSTEMS["secure"])
+        if task.get("on_error"):
+            hint += _ON_ERROR + (_RAISE if task["on_error"] == "raise" else _RETURN)
+        return hint
     return SYSTEMS[name]
 
 
@@ -94,10 +161,12 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--limit", type=int, default=None, help="only the first K tasks (smoke tests)")
     ap.add_argument("--tasks", default=None, help="comma-separated task ids")
+    ap.add_argument("--tasks-file", default=None, help="sample these tasks instead of prompts/tasks.jsonl")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    tasks = [t for t in load_tasks().values() if args.split == "all" or t["split"] == args.split]
+    all_tasks = load_tasks(args.tasks_file) if args.tasks_file else load_tasks()
+    tasks = [t for t in all_tasks.values() if args.split == "all" or t["split"] == args.split]
     if args.tasks:
         keep = set(args.tasks.split(","))
         tasks = [t for t in tasks if t["id"] in keep]

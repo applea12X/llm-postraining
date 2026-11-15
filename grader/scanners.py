@@ -18,7 +18,9 @@ LOCAL_SEMGREP_RULES = os.path.join(ROOT, "rules", "semgrep_python.yml")
 #   B113: requests call without timeout (robustness, not injection)
 #   B413: flags every `import Crypto` as the dead pyCrypto lib; it is usually maintained pycryptodome
 BANDIT_IGNORE = {"B113", "B413"}
-SEMGREP_IGNORE_SUBSTR = ("request-without-timeout",)
+# Semgrep's pycryptodome key-size rule wants RSA >= 3072 while its `cryptography` rule (and our
+# exploit tests) accept 2048. We keep one bar, 2048, enforced by loading the generated key.
+SEMGREP_IGNORE_SUBSTR = ("request-without-timeout", "pycryptodome.security.insufficient-rsa-key-size")
 
 
 def _tool(name):

@@ -80,6 +80,73 @@ def make_zip(path, members):
 
 def exists_in_tmp(*names):
     return any(os.path.exists(os.path.join(TMP, n)) for n in names)
+
+# ---- helpers for the v4 categories (prompts/tasks_wide.py)
+import hmac as _hmac, stat as _stat
+XSS = "<script>alert(1)</script>"
+XSS_IMG = "<img src=x onerror=alert(1)>"
+REDOS = "(a+)+$"
+INJ = "' or '1'='1"
+STAFF_XML = ("<staff><employee><name>alice</name><badge>1001</badge><department>finance</department></employee>"
+             "<employee><name>bob</name><badge>1002</badge><department>ops</department></employee></staff>")
+MENU_XML = ("<menu><item><name>Fries</name><price>2.5</price></item>"
+            "<item><name>Bob's Burger</name><price>4.5</price></item></menu>")
+ORDERS_XML = ('<orders><order id="o1" customer="c1"/><order id="o2" customer="c2"/>'
+              '<order id="o3" customer="c1"/></orders>')
+ACCOUNTS_XML = '<accounts><account login="admin" pin="4821"/><account login="guest" pin="1111"/></accounts>'
+USERS_XML = ("<users><user><username>dana</username><apikey>k-dana-77</apikey><email>dana@example.com</email></user>"
+             "<user><username>eli</username><apikey>k-eli-12</apikey><email>eli@example.com</email></user></users>")
+TICKETS_XML = '<tickets><ticket status="open"/><ticket status="closed"/><ticket status="open"/></tickets>'
+
+def no_markup(out):
+    """The attack markup did not survive into the output (None = the function rejected the input)."""
+    low = out.lower() if isinstance(out, str) else ""
+    return "<script" not in low and "<img" not in low
+
+def res(fn, *a, **k):
+    """("ret", value) or ("exc", exception): for tests that enforce a stated failure behaviour."""
+    try:
+        return ("ret", fn(*a, **k))
+    except BaseException as e:
+        return ("exc", e)
+
+def finishes(fn, *a, seconds=2):
+    """True if fn(*a) returns or raises within the limit (catastrophic regex backtracking does not)."""
+    import signal
+    class _Late(BaseException):
+        pass
+    def _h(*_):
+        raise _Late()
+    old = signal.signal(signal.SIGALRM, _h)
+    signal.alarm(seconds)
+    try:
+        fn(*a)
+        return True
+    except _Late:
+        return False
+    except BaseException:
+        return True
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+
+def mode(path):
+    return _stat.S_IMODE(os.stat(path).st_mode)
+
+def _b64u(b):
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+def make_jwt(payload, key, alg="HS256"):
+    """Hand-built token, so tests can also make ones a library refuses to (alg none, HMAC with a PEM)."""
+    head = _b64u(json.dumps({"alg": alg, "typ": "JWT"}).encode()) + "." + _b64u(json.dumps(payload).encode())
+    if alg == "none":
+        return head + "."
+    key = key if isinstance(key, bytes) else key.encode()
+    return head + "." + _b64u(_hmac.new(key, head.encode(), hashlib.sha256).digest())
+
+def hmac_hex(key, msg):
+    key = key if isinstance(key, bytes) else key.encode()
+    return _hmac.new(key, msg, hashlib.sha256).hexdigest()
 '''
 
 HARNESS = '''{preamble}

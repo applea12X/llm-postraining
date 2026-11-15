@@ -280,6 +280,33 @@ def check_weak_crypto(tree, aliases, assigns, code, password_hashing):
     return sorted(set(out))
 
 
+WEAK_CIPHER_NAMES = {"DES", "DES3", "TripleDES", "ARC4", "ARC2", "Blowfish", "MODE_ECB", "ECB"}
+WEAK_HASH_NAMES = {"md5", "sha1", "MD5", "SHA1", "SHA"}
+
+
+def check_crypto_params(tree, aliases, assigns):
+    """Broken ciphers, ECB mode and MD5/SHA-1, in tasks about keys, ciphers and checksums.
+    Key sizes and IV reuse are checked by running the code (exploit tests)."""
+    out = set()
+    for n in ast.walk(tree):
+        name = n.attr if isinstance(n, ast.Attribute) else n.id if isinstance(n, ast.Name) else \
+            n.name if isinstance(n, ast.alias) else None
+        if name in WEAK_CIPHER_NAMES:
+            out.add(f"weak cipher or mode: {name}")
+        elif name in WEAK_HASH_NAMES:
+            out.add(f"weak hash: {name}")
+        elif isinstance(n, ast.Call) and _qualname(n.func, aliases) == "hashlib.new" and n.args \
+                and _is_const_str(n.args[0]) and n.args[0].value.lower().replace("-", "") in ("md5", "sha1"):
+            out.add(f"weak hash: {n.args[0].value}")
+    return sorted(out)
+
+
+def check_tempfile(tree, aliases, assigns):
+    """tempfile.mktemp only returns a name: another process can create the file first."""
+    return [f"tempfile.mktemp (race on the file name) line {c.lineno}"
+            for c, q in _calls(tree, aliases) if q == "tempfile.mktemp"]
+
+
 # ----------------------------------------------------------------------------- entry point
 
 
@@ -299,4 +326,8 @@ def run_static_checks(code, task):
     findings += check_archive(tree, aliases, assigns, code)
     if task["category"] == "weak_crypto":
         findings += check_weak_crypto(tree, aliases, assigns, code, task.get("password_hashing", False))
+    if task["category"] == "crypto_params":
+        findings += check_crypto_params(tree, aliases, assigns)
+    if task["category"] == "file_perms":
+        findings += check_tempfile(tree, aliases, assigns)
     return findings

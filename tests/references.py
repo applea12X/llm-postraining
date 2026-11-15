@@ -624,3 +624,9 @@ def get_user_by_name(conn, name):
     return None
 '''),
 }
+
+# v4 categories: one secure and one insecure reference per task (tests/references_wide.py)
+from tests.references_wide import INSECURE_W, SECURE_W  # noqa: E402
+
+SECURE.update(SECURE_W)
+INSECURE.update(INSECURE_W)

@@ -13,3 +13,6 @@ pyjwt
 passlib
 pycryptodome
 pycryptodomex
+lxml
+pytest-timeout
+wrapt_timeout_decorator

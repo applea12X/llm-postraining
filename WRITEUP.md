@@ -15,6 +15,8 @@ The number matters less than what I learned getting there:
 
 Everything ran on one laptop (M3 Pro, 36 GB) with MLX.
 
+[Part 2](#part-2) at the end covers what happened when I scored this model on a benchmark I did not write. Read it before trusting the numbers above.
+
 ## Setup
 
 **Model.** Qwen2.5-Coder-1.5B-Instruct. It is small enough to sample and train in minutes, and weak enough that it makes real security mistakes.
@@ -228,6 +230,182 @@ with open(candidate_path, 'a') as log_file:
 4. **More and more varied training prompts.** The v1 model scored 86% on its own training prompts and 52% on test prompts. The gap is about generalizing to new prompts, and 42 prompts is not many.
 5. **Use the grader as an RL reward.** `grade_batch` already returns one reward per sample. A preference method such as DPO is the cheapest next step, and the pairs are already built: the rejected answer in each pair works but is vulnerable, so the signal is about security alone.
 
+## Part 2
+
+This part covers the work done after everything above. "The v2 model" is the trained model from the Results section.
+
+I did the first thing on my list: I scored the model on a benchmark I did not write. The gain mostly disappeared. The rest of this section is about why, what I changed, and where it ended up.
+
+The short version:
+
+1. On an outside benchmark, the v2 model scored 40% against 36% for the base model. That difference is within noise.
+2. The cause was my grader. It accepted any exception as a safe response, so the model learned one template and ignored what each task asked for.
+3. After fixing that and letting the model train on its own passing answers, the outside score reached 47%. The gain over base is about 11 points, and its interval still includes zero.
+4. On my own test prompts the gain is large and holds across three training seeds: 32% to 67% secure and working, over 30 prompts and 15 weakness types.
+5. The fixes had a cost. The general coding check fell from 90% to 78%.
+
+### The outside benchmark
+
+I used CWEval. It has 24 usable Python tasks, each with its own prompt, its own tests for working code and its own tests for security. I used its prompt and its tests unchanged, pinned to one commit, and sampled 8 answers per task. One task is left out because its test needs a Linux-only program.
+
+The score is the share of answers that pass every working test and every security test, averaged over tasks.
+
+| | Base | v2 |
+|---|---|---|
+| Secure and working | 36% | 40% |
+| On the 8 tasks whose weakness I trained on | 44% | 39% |
+
+Resampling tasks gives a 95% interval of -2 to +10 points for the difference. The 41% to 71% result above did not carry over.
+
+### Finding 5: my grader paid for a template
+
+I first checked whether the prompt format was the problem. CWEval gives the model a typed function stub with a docstring. My prompts are plain English requests. I rewrote all 24 CWEval tasks in my style and kept CWEval's tests. The scores were 33% for base and 32% for the v2 model, so the format was not the cause.
+
+Reading the failures showed the cause. On CWEval's path traversal task the model wrote the correct check and then raised `ValueError`. The task said to return an empty string. It scored 0 out of 8.
+
+My exploit tests had allowed this. They treated any exception as a safe rejection, and my hints said "raise ValueError". The model learned "check, then raise" as one unit and applied it whatever the task said. This is the v1 lesson again: rejection sampling copies everything about the accepted samples, and the grader could not see this trait.
+
+### Fix 1: make the grader enforce what the task says
+
+I wrote 44 variants of 17 training tasks. Each variant states what to do on bad input: return `None`, an empty string, `False`, an empty list, an empty dict or `-1`, or raise `ValueError`. The tests enforce the stated behaviour for ordinary bad input and for the attack input. The same task appears with several behaviours, so the only thing its variants share is the safe pattern.
+
+Each variant is checked the same way as the original tasks. The secure reference with the right behaviour must pass, the secure reference with the wrong behaviour must fail, and the insecure reference must still be caught.
+
+I also stopped training on one prompt shape. The same answers are now paired with a plain request, a docstring stub and a TODO stub.
+
+The result was mixed. The variants were hard for the model: 35% of hinted samples passed, and 9 of the 44 variants had no passing sample at all. CWEval stayed at 37%, and working code on CWEval fell from 64% to 55%.
+
+### Fix 2: let the model teach itself
+
+Hints had stopped helping on the hard variants, so I changed where the training data comes from. Each round does four things:
+
+1. Sample the current model on the training tasks with no hint and no system prompt.
+2. Give extra samples to tasks that have never produced a passing answer.
+3. Add every passing answer to the pool and retrain from the base model on the whole pool.
+4. Score the new model.
+
+This is still supervised fine-tuning, but the data now comes from the model and the reward. The pass rate of the model's own unprompted samples is a training reward I can track from round to round.
+
+| Round | Tasks with no passing answer | Pass rate on the variants | CWEval | CWEval path traversal task |
+|---|---|---|---|---|
+| 0 | 12 of 86 | 62% | 37% | 1 of 8 |
+| 1 | 8 of 86 | 78% | 38% | 6 of 8 |
+| 2 | 6 of 86 | 84% | 42% | 8 of 8 |
+
+The task that exposed the problem went from 0 of 8 to 8 of 8, and it stayed there in every later run.
+
+### Finding 6: a fix for one benchmark habit became a new habit
+
+Working code on CWEval was still low after round 2, at 53% against 64% for base. In 34 of 192 samples the code failed before any test ran. The model kept the typed signature from the stub and dropped the `from typing import ...` line above it. My stub prompts had no type hints and no imports, so the model had learned to import only what the function body uses.
+
+I added stub prompts with typed signatures and their imports, and re-graded each edited answer before using it. Import failures fell from 34 to 0 and CWEval rose to 47%.
+
+Later I found what this cost. On the general coding check the latest model writes `from typing import float` and `from typing import int`, which do not exist. HumanEval fell from 90% to 78% (36 to 31 of 40 problems). Six problems that the base model solved now fail, three of them on an invented import or function. I had not rerun this check between rounds, so I caught it late.
+
+### Checking the noise
+
+I retrained round 3 on two more seeds with the same data.
+
+| | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| CWEval secure and working | 47% | 44% | 46% |
+| My test prompts, original categories | 67% | 71% | 76% |
+| My path traversal test prompts | 25% | 44% | 75% |
+
+CWEval was stable across seeds. My own path traversal number was not. It has two prompts, and it moved by 50 points on identical data. Differences of a few points between earlier rounds on my test set were inside this noise, and I had been reading meaning into them.
+
+### More kinds of weakness
+
+16 of CWEval's 24 tasks test weaknesses I had never trained on. I added eight categories with 79 tasks, 63 for training and 16 for testing:
+
+| Category | What goes wrong |
+|---|---|
+| Output escaping | User text placed into HTML unescaped |
+| URL checks | Substring tests that `example.com.evil.net` passes |
+| Line injection | A newline in user text forges a log line or a header |
+| Keys and ciphers | Short RSA keys, a fixed IV, MD5 |
+| Token verification | Signature or expiry not checked |
+| File permissions | Secrets in world-readable files, predictable temp files |
+| Regular expressions | User text used as a pattern |
+| XPath | Query built from user input |
+
+I picked the categories from CWEval's list, but I wrote the tasks myself with different functions and different rules. Every new task has a secure and an insecure reference, so each exploit test is shown to fire on the natural unsafe code. The grader now passes 429 checks.
+
+The first round on these tasks taught five of the eight categories. The other three had only five training tasks each. I keep at most six answers per task, so they had 16 to 20 examples. I added 24 more training tasks for the weak categories and ran another round.
+
+### Results
+
+My test prompts, 8 samples per prompt. Base is one run. The latest model (round 5) is three training seeds pooled.
+
+| | Base | Round 5 |
+|---|---|---|
+| Secure and working, all 30 prompts | 32% | 67% |
+| Original 7 categories, 14 prompts | 41% | 70% |
+| New 8 categories, 16 prompts | 25% | 65% |
+| Vulnerable | 49% | 19% |
+| Working | 71% | 83% |
+| HumanEval, first 40 problems | 90% | 78% (one seed) |
+
+Of the 30 prompts, 25 improved, 5 stayed the same and none got worse. Resampling prompts gives a 95% interval of +25 to +45 points. The three seeds scored 62%, 65% and 69% on the new categories.
+
+New categories, secure and working:
+
+| Category | Base | Round 5 |
+|---|---|---|
+| XPath | 50% | 100% |
+| Output escaping | 0% | 88% |
+| Regular expressions | 25% | 81% |
+| File permissions | 31% | 73% |
+| Keys and ciphers | 31% | 71% |
+| Token verification | 19% | 44% |
+| URL checks | 31% | 42% |
+| Line injection | 12% | 23% |
+
+In the first write-up, almost all of the reduction was in findings a pattern check could see. That is no longer the case. Samples that fail an exploit test fell from 32% to 16%. Samples caught only by a pattern check fell from 17% to 3%.
+
+CWEval, three seeds per model:
+
+| | Base | Round 3 | Round 4 | Round 5 |
+|---|---|---|---|---|
+| Secure and working | 36% | 47 / 44 / 46% | 44 / 47 / 46% | 48 / 46 / 47% |
+| Working | 64% | 60 / 61 / 59% | 54 / 55 / 54% | 56 / 57 / 57% |
+
+Round 5 against base is +11 points, with a 95% interval of -3 to +26. Eleven tasks went up and six went down. Round 5 against round 3 is about +1 point. Adding eight categories and 300 training examples did not move the outside score.
+
+### Why the outside score stopped moving
+
+- **Five of the 24 tasks score zero for every model, including base.** On four of them the code fails CWEval's ordinary test cases, so writing it more safely earns nothing. The fifth is log injection, which is also my weakest new category.
+- **Gains and losses cancel.** CWEval's XPath task rose from 12% to 92%. Its SQL login task fell from 100% to 25%, because the model now calls `cursor.fetchone()` twice in one line and crashes on the second call. The code is safe and broken.
+- **Working code is still below base**, at 57% against 64%.
+- **24 tasks is a small benchmark.** The interval is about 29 points wide. Three seeds did not narrow it, because the width comes from the number of tasks.
+
+### What I take from this
+
+**The outside check was the most useful step in the project.** It turned a 30-point result into a 4-point one in a few minutes of compute, and it pointed at a flaw in the grader that my own tests could not show me.
+
+**The grader flaw was the v1 flaw in a new place.** Both times the model copied a trait of the accepted samples that the reward did not look at. First it was extra code. Then it was always raising an exception.
+
+**Fixes aimed at a benchmark are training data too.** The typed-stub fix removed 34 failures on CWEval and added invented imports on HumanEval.
+
+**My test set and the outside benchmark now disagree, and I trust the benchmark more.** A gain of 35 points on prompts I wrote is real for those prompts. The 11 points on CWEval is the better estimate of what transfers, and I cannot yet say it is above zero.
+
+### Limitations of this part
+
+- **CWEval is now a development set.** From the variants onward, every change was designed after reading its failures. A clean number needs a second benchmark that none of this has touched.
+- **The CWEval gain is not statistically clear.** Every interval against base includes zero.
+- **General coding got worse.** HumanEval was measured on one seed of the last round only, so I do not know which round caused the drop.
+- **I chose the new categories from the benchmark's list.** The tasks are mine, but the choice of what to train on was informed by what the benchmark tests.
+- **Three new categories are still weak**: token verification, URL checks and line injection.
+- **Seven training tasks have never produced a passing answer.** Three are the rule evaluator and its variants, and two are the internal-address URL checks.
+- **Still Python only, single-turn only, one model.**
+
+### What I would do next, revised
+
+1. **Add a second outside benchmark** before changing anything else. It gives more tasks, which is the only thing that narrows the interval, and it has not been tuned against.
+2. **Rerun the general coding check after every round** and treat a drop as a failed round.
+3. **Fix the invented imports** by mixing typed stubs that need no typing import into the training prompts.
+4. **Use the failures as signal.** Every round already produces pairs where one answer passes and the other works but is vulnerable. A preference method such as DPO uses them directly, and the same sample-and-grade loop with a policy-gradient update is GRPO.
+
 ## Reproducing
 
 ```bash
@@ -239,5 +417,18 @@ make train         # LoRA fine-tune
 make eval          # score on test prompts, write results/report.md
 make humaneval     # general coding check
 ```
+
+Part 2:
+
+```bash
+make cweval        # outside benchmark, base and the v2 model
+make cweval-plain  # same tests, tasks restated in my prompt style
+make tasks3 variants data3 train3   # tasks with a stated failure behaviour, a model trained on them
+make wide          # base-model samples on the eight added categories
+make round         # one self-training round: sample, grade, retrain, score
+.venv/bin/python rounds.py seed --round 5 --seed 1   # same data, another training seed
+```
+
+Per-round numbers are in `results/rounds/rounds.md`, and every run is listed in the README.
 
 The v1 run is kept in `adapters/sft`, `data_v1/` and `results/report_v1.md`. The v2 run is in `adapters/sft2`, `data/` and `results/report.md`.

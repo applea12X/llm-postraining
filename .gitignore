@@ -5,3 +5,6 @@ adapters/
 __pycache__/
 *.pyc
 .pytest_cache/
+external/
+data_rounds/
+data_v3/

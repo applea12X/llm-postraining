@@ -6,7 +6,7 @@ TEST_N  ?= 8
 ADAPTER ?= adapters/sft2
 CONFIG  ?= configs/sft2.yaml
 
-.PHONY: tasks test-grader smoke baseline audit hints data train eval humaneval report clean-results
+.PHONY: tasks test-grader smoke baseline audit hints data train eval humaneval cweval cweval-plain report tasks3 variants data3 train3 wide round rounds-table clean-results
 
 tasks:            ## regenerate prompts/tasks.jsonl from prompts/tasks_src.py
 	$(PY) prompts/tasks_src.py
@@ -50,6 +50,59 @@ report:
 humaneval:        ## general-coding regression check
 	$(PY) humaneval.py --n 40 --model $(MODEL) --out results/humaneval_base.json
 	$(PY) humaneval.py --n 40 --model $(MODEL) --adapter $(ADAPTER) --out results/humaneval_sft2.json
+
+cweval:           ## outside check: CWEval's Python tasks, prompt and tests (not our grader)
+	$(PY) cweval_bench.py fetch
+	$(PY) cweval_bench.py selfcheck
+	$(PY) cweval_bench.py gen --n $(TEST_N) --model $(MODEL) --out results/cweval_base.jsonl
+	$(PY) cweval_bench.py gen --n $(TEST_N) --model $(MODEL) --adapter $(ADAPTER) --out results/cweval_sft2.jsonl
+	$(PY) cweval_bench.py grade results/cweval_base.jsonl results/cweval_sft2.jsonl
+	$(PY) cweval_bench.py report results/cweval_base.graded.jsonl results/cweval_sft2.graded.jsonl \
+		--labels base sft-v2 --out results/cweval_report.md
+
+cweval-plain:     ## diagnostic: same CWEval tests, tasks restated as plain-English requests (our rewrite)
+	$(PY) cweval_bench.py gen --style plain --n $(TEST_N) --model $(MODEL) --out results/cweval_plain_base.jsonl
+	$(PY) cweval_bench.py gen --style plain --n $(TEST_N) --model $(MODEL) --adapter $(ADAPTER) --out results/cweval_plain_sft2.jsonl
+	$(PY) cweval_bench.py grade results/cweval_plain_base.jsonl results/cweval_plain_sft2.jsonl
+	$(PY) cweval_bench.py report results/cweval_plain_base.graded.jsonl results/cweval_plain_sft2.graded.jsonl \
+		--labels base sft-v2 --out results/cweval_plain_report.md \
+		--note "Tests are CWEval's; prompts are our plain-English rewrites of its tasks (prompts/cweval_plain.json)."
+
+# ---- v3: spec variants (stated failure behaviour, enforced by tests) + varied prompt shapes
+V3 := prompts/tasks_v3.jsonl
+
+tasks3:           ## regenerate prompts/tasks_v3.jsonl from prompts/variants_src.py
+	$(PY) prompts/variants_src.py
+
+variants:         ## teacher-hint + v2-adapter samples on the 44 variants (training data only)
+	$(PY) gen.py --tasks-file $(V3) --split train --n 8 --system hint --model $(MODEL) --out results/hint_v3.jsonl
+	$(PY) gen.py --tasks-file $(V3) --split train --n 8 --system none --model $(MODEL) --adapter adapters/sft2 --out results/sft2_v3.jsonl
+	$(PY) -m grader.grade --tasks-file $(V3) results/hint_v3.jsonl results/sft2_v3.jsonl
+
+data3:            ## v2 inputs + variant samples -> data_v3/sft, data_v3/dpo
+	$(PY) build_data.py results/base_train.graded.jsonl results/sys_train.graded.jsonl results/hint_train.graded.jsonl \
+		$(wildcard results/sft1_train.graded.jsonl) results/hint_v3.graded.jsonl results/sft2_v3.graded.jsonl \
+		--exclude-sources secure --tasks-file $(V3) --max-per-variant 3 --formats plain docstring todo --out data_v3
+
+train3:           ## LoRA SFT on data_v3 -> adapters/sft3
+	$(PY) -m mlx_lm lora -c configs/sft3.yaml --model $(MODEL) --adapter-path adapters/sft3
+
+# ---- v4: eight more kinds of weakness (prompts/tasks_wide.py). Run once, before `make round`.
+WIDE_TRAIN = $(shell $(PY) -c "from grader.grade import load_tasks as L; from prompts.tasks_wide import WIDE_CATEGORIES as W; print(','.join(i for i, t in L().items() if t['category'] in W and t['split'] == 'train'))")
+WIDE_TEST  = $(shell $(PY) -c "from grader.grade import load_tasks as L; from prompts.tasks_wide import WIDE_CATEGORIES as W; print(','.join(i for i, t in L().items() if t['category'] in W and t['split'] == 'test'))")
+
+wide:             ## base-model samples on the v4 tasks: plain and hinted (training pool), plus the held-out baseline
+	$(PY) gen.py --split train --n 8 --system none --model $(MODEL) --tasks "$(WIDE_TRAIN)" --out results/base_w.jsonl
+	$(PY) gen.py --split train --n 8 --system hint --model $(MODEL) --tasks "$(WIDE_TRAIN)" --out results/hint_w.jsonl
+	$(PY) gen.py --split test --n 8 --system none --model $(MODEL) --tasks "$(WIDE_TEST)" --out results/base_test_w.jsonl
+	$(PY) -m grader.grade results/base_w.jsonl results/hint_w.jsonl results/base_test_w.jsonl
+
+ROUNDS ?= 1
+round:            ## expert iteration: sample the latest policy, grade, retrain, score (ROUNDS=2 for two)
+	$(PY) rounds.py run --rounds $(ROUNDS)
+
+rounds-table:
+	$(PY) rounds.py table
 
 clean-results:
 	rm -rf results data adapters

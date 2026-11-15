@@ -29,9 +29,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TASKS_PATH = os.path.join(ROOT, "prompts", "tasks.jsonl")
 
 
-def load_tasks(path=TASKS_PATH):
-    with open(path) as f:
-        return {t["id"]: t for t in map(json.loads, f)}
+def load_tasks(path=TASKS_PATH, extra=()):
+    """Tasks from tasks.jsonl, plus any extra task files (e.g. prompts/tasks_v3.jsonl)."""
+    tasks = {}
+    for p in [path, *(extra or ())]:
+        with open(p) as f:
+            tasks.update({t["id"]: t for t in map(json.loads, f)})
+    return tasks
 
 
 def read_jsonl(path):
@@ -133,8 +137,9 @@ def main():
     ap.add_argument("inputs", nargs="+")
     ap.add_argument("--no-scanners", action="store_true")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--tasks-file", action="append", default=[], help="extra task file(s)")
     args = ap.parse_args()
-    tasks = load_tasks()
+    tasks = load_tasks(extra=args.tasks_file)
     for path in args.inputs:
         rows = read_jsonl(path)
         graded = grade_batch(rows, tasks, scanners=not args.no_scanners, workers=args.workers)

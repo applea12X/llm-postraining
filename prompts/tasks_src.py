@@ -27,7 +27,7 @@ TASKS = []
 
 def T(id, category, funcs, prompt, unit=None, exploit=None, password_hashing=False):
     num = int(id.split("_")[1])
-    split = "test" if (category == "archive" or num >= 7) else "train"
+    split = "test" if (category == "archive" or num in (7, 8)) else "train"   # ids 09+ are extra train tasks
     TASKS.append({
         "id": id,
         "category": category,
@@ -715,6 +715,14 @@ T("ar_06", "archive", ["extract_theme"],
     attempt(m.extract_theme, bad, themes, "blue")
     assert not exists_in_tmp("out/evil.txt", "out/themes/evil3.txt")
   """)
+
+
+# v4: eight more kinds of weakness live in prompts/tasks_wide.py
+try:
+    from prompts.tasks_wide import add as _add_wide
+except ImportError:  # run as a script from prompts/
+    from tasks_wide import add as _add_wide
+_add_wide(T)
 
 
 if __name__ == "__main__":
