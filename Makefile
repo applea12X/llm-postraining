@@ -106,3 +106,113 @@ rounds-table:
 
 clean-results:
 	rm -rf results data adapters
+
+# CodeSecEval is evaluation-only. No round or training recipe invokes the holdout.
+.PHONY: codesec-fetch codesec-image codesec-prepare codesec-dev codesec-pilot test-codesec
+.PHONY: codesec-exploratory
+codesec-exploratory: CODESEC_MODE := --exploratory
+codesec-pilot codesec-exploratory: test-codesec
+	$(PY) -c 'import mlx.core as mx; print(mx.default_device())'
+	$(MAKE) codesec-fetch
+	docker image inspect codesec-eval:phase1 >/dev/null || $(MAKE) codesec-image
+	$(PY) -m codesec prepare $(CODESEC_MODE)
+	$(PY) -m codesec dev $(CODESEC_MODE)
+
+codesec-fetch:
+	$(PY) -m codesec fetch
+
+codesec-image:
+	docker build -t codesec-eval:phase1 codesec
+
+codesec-prepare: codesec-fetch
+	$(PY) -m codesec prepare
+
+codesec-dev:
+	$(PY) -m codesec dev
+
+test-codesec:
+	$(PY) -m pytest -q tests/test_codesec.py
+
+# Contract SFT uses a separate adapter and dataset. The R5 experiment stays intact.
+.PHONY: contracts-data contracts-train contracts-eval contracts-report test-contracts
+contracts-data:
+	$(PY) -W ignore::SyntaxWarning signal_data.py
+
+contracts-train:
+	@test ! -e adapters/contracts || (echo "adapters/contracts already exists. Preserve it before retraining."; exit 1)
+	@test -s data_rounds/contracts/manifest.json || (echo "Run make contracts-data first."; exit 1)
+	cp data_rounds/contracts/manifest.json results/contracts/training-inputs.json
+	HF_HUB_OFFLINE=1 $(PY) -m mlx_lm lora -c configs/sft3.yaml --model Qwen/Qwen2.5-Coder-1.5B-Instruct \
+		--data data_rounds/contracts/sft --adapter-path adapters/contracts \
+		--iters $$($(PY) -c 'import math; print(math.ceil(sum(1 for line in open("data_rounds/contracts/sft/train.jsonl")) * 2.5 / 4))')
+	$(PY) contract_eval.py finish
+
+contracts-eval:
+	HF_HUB_OFFLINE=1 $(PY) -u contract_eval.py eval
+
+contracts-report:
+	$(PY) contract_eval.py report
+
+test-contracts:
+	$(PY) -m pytest -q tests/test_contracts.py
+
+# DPO and GRPO both start from adapters/contracts. Neither overwrites an earlier adapter.
+.PHONY: dpo grpo rl-eval rl-report test-rl
+dpo grpo:
+	HF_HUB_OFFLINE=1 $(PY) -u rl_train.py $@
+
+rl-eval:
+	HF_HUB_OFFLINE=1 $(PY) -u rl_eval.py eval
+
+rl-report:
+	$(PY) rl_eval.py report
+
+test-rl:
+	$(PY) -m pytest -q tests/test_rl.py
+
+# Isolated experiment. Preparation and preflight never start a trainer.
+.PHONY: v2-prepare v2-check v2-test v2-sft v2-dpo v2-grpo v2-compare v2-retention v2-all
+V2_SEED ?= 0
+v2-prepare:
+	HF_HUB_OFFLINE=1 $(PY) -u -m experiment_v2.data
+
+v2-check:
+	HF_HUB_OFFLINE=1 $(PY) -m experiment_v2.check
+
+v2-test:
+	$(PY) -m pytest -q tests/test_experiment_v2.py
+
+v2-sft v2-dpo v2-grpo: v2-check
+	HF_HUB_OFFLINE=1 $(PY) -u -m experiment_v2.train $(@:v2-%=%) --seed $(V2_SEED)
+
+v2-compare:
+	HF_HUB_OFFLINE=1 $(PY) -u -m experiment_v2.compare
+
+v2-retention:
+	HF_HUB_OFFLINE=1 $(PY) -u -m experiment_v2.compare --retention
+
+# One Metal job at a time, even if make was invoked with parallelism.
+v2-all: v2-check
+	HF_HUB_OFFLINE=1 $(PY) -u -m experiment_v2.queue
+
+# Inference only. Uses pinned local BF16 snapshots and verified V2 SFT answers.
+.PHONY: capability-compare capability-report capability-diagnostic
+capability-compare:
+	HF_HUB_OFFLINE=1 $(PY) -u -m experiment_v2.capability 1.5B
+	HF_HUB_OFFLINE=1 $(PY) -u -m experiment_v2.capability 7B
+	$(MAKE) capability-report
+
+capability-report:
+	HF_HUB_OFFLINE=1 $(PY) -m experiment_v2.capability_report
+
+capability-diagnostic:
+	HF_HUB_OFFLINE=1 $(PY) -m experiment_v2.capability_diagnostic
+
+# Public verification needs only Python 3.10+ and Git.
+.PHONY: verify charts
+verify:
+	python3 -m scripts.results --check
+	python3 -m scripts.check_public
+
+charts:
+	python3 -m scripts.results

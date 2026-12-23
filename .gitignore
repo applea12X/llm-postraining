@@ -1,10 +1,38 @@
+# Python and local settings
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Private run inputs, generated completions and logs
 results/
 data/
-adapters/
-__pycache__/
-*.pyc
-.pytest_cache/
-external/
 data_rounds/
-data_v3/
+data_v*/
+external/
+logs/
+runs/
+wandb/
+*.log
+*.jsonl
+!/prompts/tasks.jsonl
+!/prompts/tasks_v3.jsonl
+/configs/codesec*.json
+/configs/*.local.json
+
+# Model caches, checkpoints and adapters
+adapters/
+models/
+checkpoints/
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.npz

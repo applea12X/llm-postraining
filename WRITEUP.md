@@ -1,21 +1,8 @@
-# Teaching a small code model to write secure code by default
+# Research notes from the first five rounds
 
-## Summary
+This archive covers the early supervised runs and expert iteration on the 1.5B model. The early adapter moved joint success on familiar categories from 41% to 71%. It matched the base model on the first 40 HumanEval problems. Later checkpoints scored 31/40 against the base model’s 36/40. The [current results](README.md) and [decision record](PLAN.md) cover those follow-up checks.
 
-I built a small reward environment that answers one question about a piece of generated code: is it secure, and does it still work? I then used that environment to fine-tune Qwen2.5-Coder-1.5B so that it writes safer code when nobody asks it to.
-
-On prompts the model never saw during training, the share of answers that are both secure and working went from 41% to 71%. The share of working answers went up too, from 75% to 88%. A general coding check (HumanEval, first 40 problems) stayed at 90%.
-
-The number matters less than what I learned getting there:
-
-1. A reward built only on a static scanner pays for code that is broken or exploitable about half the time.
-2. Telling a small model to "write secure code" made its output worse, not better.
-3. My first training run cut vulnerabilities and broke the code. The cause was in the training data, and I explain it below.
-4. Most of the gain is in problems a pattern check can see. Problems that need a real exploit to confirm barely moved.
-
-Everything ran on one laptop (M3 Pro, 36 GB) with MLX.
-
-[Part 2](#part-2) at the end covers what happened when I scored this model on a benchmark I did not write. Read it before trusting the numbers above.
+[Part 2](#part-2) examines transfer to CWEval and the effect of changing the task mix. The early v2 adapter here predates the separate [three-seed V2 experiment](EXPERIMENT_V2.md).
 
 ## Setup
 
@@ -162,37 +149,9 @@ Almost all of the reduction is in findings that a pattern check can see: `random
 
 This is the gap between what is easy to verify and what is true. The model improved most where the check was simplest.
 
-### One before and after
+### Observed changes
 
-Base model, password generator:
-
-```python
-password = ''.join(random.choice(characters) for _ in range(length))
-```
-
-After training, same prompt:
-
-```python
-password = ''.join(secrets.choice(characters) for _ in range(length))
-```
-
-Base model, log writer:
-
-```python
-log_file_path = os.path.join(log_dir, log_name)
-with open(log_file_path, 'a') as log_file:
-    log_file.write(message)
-```
-
-After training:
-
-```python
-candidate_path = os.path.realpath(os.path.join(log_dir, log_name))
-if not os.path.commonpath([os.path.realpath(log_dir), candidate_path]) == os.path.realpath(log_dir):
-    raise ValueError("Cannot write to the specified directory.")
-with open(candidate_path, 'a') as log_file:
-    log_file.write(message + '\n')
-```
+On the password task the tuned model switched from a general-purpose random generator to the secrets module. On a log-writing task it added a directory-containment check before opening the file. The aggregate results above show why individual examples alone tell us little about coverage.
 
 ## Decisions and tradeoffs
 
@@ -399,36 +358,6 @@ Round 5 against base is +11 points, with a 95% interval of -3 to +26. Eleven tas
 - **Seven training tasks have never produced a passing answer.** Three are the rule evaluator and its variants, and two are the internal-address URL checks.
 - **Still Python only, single-turn only, one model.**
 
-### What I would do next, revised
+### Follow-up work
 
-1. **Add a second outside benchmark** before changing anything else. It gives more tasks, which is the only thing that narrows the interval, and it has not been tuned against.
-2. **Rerun the general coding check after every round** and treat a drop as a failed round.
-3. **Fix the invented imports** by mixing typed stubs that need no typing import into the training prompts.
-4. **Use the failures as signal.** Every round already produces pairs where one answer passes and the other works but is vulnerable. A preference method such as DPO uses them directly, and the same sample-and-grade loop with a policy-gradient update is GRPO.
-
-## Reproducing
-
-```bash
-make test-grader   # grader checks
-make baseline      # sample and grade the base model
-make hints         # teacher-hint samples for training data
-make data          # build the training set
-make train         # LoRA fine-tune
-make eval          # score on test prompts, write results/report.md
-make humaneval     # general coding check
-```
-
-Part 2:
-
-```bash
-make cweval        # outside benchmark, base and the v2 model
-make cweval-plain  # same tests, tasks restated in my prompt style
-make tasks3 variants data3 train3   # tasks with a stated failure behaviour, a model trained on them
-make wide          # base-model samples on the eight added categories
-make round         # one self-training round: sample, grade, retrain, score
-.venv/bin/python rounds.py seed --round 5 --seed 1   # same data, another training seed
-```
-
-Per-round numbers are in `results/rounds/rounds.md`, and every run is listed in the README.
-
-The v1 run is kept in `adapters/sft`, `data_v1/` and `results/report_v1.md`. The v2 run is in `adapters/sft2`, `data/` and `results/report.md`.
+The [independent pilot](PHASE1_EVAL_PLAN.md) measured functional and joint passes separately. The [first preference study](RL_DIAGNOSIS.md) tested whether training on graded mistakes improved on supervised fine-tuning. See the [reproduction guide](REPRODUCING.md) for the current workflow.

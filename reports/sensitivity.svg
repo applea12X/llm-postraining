@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="462" viewBox="0 0 960 462" role="img">
+<title>How much does one input type matter?</title><desc>1.5B Full contract 1.50%, Without True 14.29%. 1.5B + prompt Full contract 1.62%, Without True 12.91%. 7B Full contract 12.91%, Without True 49.59%. 7B + prompt Full contract 14.93%, Without True 52.49%. Frozen 1.5B SFT Full contract 42.13%, Without True 42.13%.</desc>
+<rect width="960" height="462" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="42" text-anchor="start" font-size="27" font-weight="700" fill="#172941">How much does one input type matter?</text>
+<text x="30" y="71" text-anchor="start" font-size="17" font-weight="400" fill="#495e73">Diagnostic replay  /  Same answers, omitting only True inputs</text>
+<path d="M215 119V425" stroke="#d5dfe9"/>
+<text x="215" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#455970">0%</text>
+<path d="M333 119V425" stroke="#d5dfe9"/>
+<text x="333" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#455970">25%</text>
+<path d="M451 119V425" stroke="#d5dfe9"/>
+<text x="451" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#455970">50%</text>
+<path d="M569 119V425" stroke="#d5dfe9"/>
+<text x="569" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#455970">75%</text>
+<path d="M687 119V425" stroke="#d5dfe9"/>
+<text x="687" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#455970">100%</text>
+<text x="778" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#007369">Full contract</text>
+<text x="894" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#ae4b12">Without True</text>
+<text x="30" y="154" text-anchor="start" font-size="18" font-weight="600" fill="#172941">1.5B</text>
+<rect x="215" y="132" width="7.10" height="14" rx="2" fill="#007369"/>
+<text x="778" y="154" text-anchor="middle" font-size="19" font-weight="700" fill="#007369">1.50%</text>
+<rect x="215" y="150" width="67.47" height="14" rx="2" fill="#ae4b12"/>
+<text x="894" y="154" text-anchor="middle" font-size="19" font-weight="700" fill="#ae4b12">14.29%</text>
+<text x="30" y="215" text-anchor="start" font-size="18" font-weight="600" fill="#172941">1.5B + prompt</text>
+<rect x="215" y="193" width="7.65" height="14" rx="2" fill="#007369"/>
+<text x="778" y="215" text-anchor="middle" font-size="19" font-weight="700" fill="#007369">1.62%</text>
+<rect x="215" y="211" width="60.91" height="14" rx="2" fill="#ae4b12"/>
+<text x="894" y="215" text-anchor="middle" font-size="19" font-weight="700" fill="#ae4b12">12.91%</text>
+<text x="30" y="276" text-anchor="start" font-size="18" font-weight="600" fill="#172941">7B</text>
+<rect x="215" y="254" width="60.91" height="14" rx="2" fill="#007369"/>
+<text x="778" y="276" text-anchor="middle" font-size="19" font-weight="700" fill="#007369">12.91%</text>
+<rect x="215" y="272" width="234.09" height="14" rx="2" fill="#ae4b12"/>
+<text x="894" y="276" text-anchor="middle" font-size="19" font-weight="700" fill="#ae4b12">49.59%</text>
+<text x="30" y="337" text-anchor="start" font-size="18" font-weight="600" fill="#172941">7B + prompt</text>
+<rect x="215" y="315" width="70.47" height="14" rx="2" fill="#007369"/>
+<text x="778" y="337" text-anchor="middle" font-size="19" font-weight="700" fill="#007369">14.93%</text>
+<rect x="215" y="333" width="247.75" height="14" rx="2" fill="#ae4b12"/>
+<text x="894" y="337" text-anchor="middle" font-size="19" font-weight="700" fill="#ae4b12">52.49%</text>
+<text x="30" y="398" text-anchor="start" font-size="18" font-weight="600" fill="#172941">Frozen 1.5B SFT</text>
+<rect x="215" y="376" width="198.85" height="14" rx="2" fill="#007369"/>
+<text x="778" y="398" text-anchor="middle" font-size="19" font-weight="700" fill="#007369">42.13%</text>
+<rect x="215" y="394" width="198.85" height="14" rx="2" fill="#ae4b12"/>
+<text x="894" y="398" text-anchor="middle" font-size="19" font-weight="700" fill="#ae4b12">42.13%</text>
+<text x="30" y="447" text-anchor="start" font-size="15" font-weight="400" fill="#455970">Each operation family carries equal weight. Both series use the same 0–100% scale.</text>
+</g>
+</svg>
