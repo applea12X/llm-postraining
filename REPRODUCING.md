@@ -10,16 +10,19 @@ Run from the root of a Git checkout with Python 3.10 or later, Git and Make.
 make verify
 ```
 
-The equivalent commands are `python3 -m scripts.results --check` and `python3 -m scripts.check_public`. They require only the Python standard library and Git. Use `make charts` to regenerate the marked tables and both SVG files.
+The [verification target](Makefile) runs the original results checks, the Phase 2, Phase 4, checkpoint and Phase 5 report checks, and the publication checks. These require only the Python standard library and Git. Use `make charts` to regenerate the original marked tables and both SVG files. The [research handoff](HANDOFF.md) lists the private inputs needed for deeper analysis.
 
 | Input | Unit of observation | What the check verifies |
 |---|---|---|
 | [Primary counts](reports/families.csv) | Condition × seed × operation family | 288 unique groups, denominators from the [task builders](experiment_v2/tasks.py), valid intersections, checkpoint consistency and matching step-zero counts |
 | [Diagnostic counts](reports/sensitivity.csv) | Condition × family across seeds | 60 unique groups, matched denominators and joint counts after omitting `True` cases |
 | [Generated tables and figures](scripts/results.py) | Condition | Equal-family means, pooled passes, selected steps, differences and exact agreement with the generated sections |
+| [Phase 2](phase2/family_counts.csv) and [Phase 4](phase4/family_counts.csv) | Condition × seed × operation | Per-operation counts, paired comparisons and callback summaries |
+| [Checkpoint study](checkpoint_study/counts.json) | Checkpoint × task group | Paired outcomes, edited requirements and transfer summaries |
+| [Phase 5](phase5/counts.json) | Condition × seed × operation and paired HumanEval outcomes | Matched budgets, score tables, paired intervals and validation summaries |
 | [Publication checks](scripts/check_public.py) | Git-visible path | Local Markdown targets, reviewed report paths and tracked files matching ignore rules |
 
-For each family and seed, divide passes by draws. Average the 36 resulting fractions per condition. The same prompts and eight samples per prompt are used for each seed. For example, frozen SFT has 290 joint passes in 648 draws and a family mean of 42.13%. The three families with three prompts each have more weight in the pooled fraction. Differences use unrounded rates.
+For the original 12-family suite, divide passes by draws for each family and seed. Average the 36 resulting fractions per condition. The same prompts and eight samples per prompt are used for each seed. For example, frozen SFT has 290 joint passes in 648 draws and a family mean of 42.13%. The three families with three prompts each have more weight in the pooled fraction. Differences use unrounded rates.
 
 The check tests arithmetic and consistency. Regrading requires saved answers. The [capability report](reports/capability.md), [V2 report](reports/v2.md), [contract SFT report](reports/contracts.md) and [first preference report](reports/rl.md) are archived summaries. The offline path does not reconstruct their bootstrap intervals, individual traces or external scores.
 

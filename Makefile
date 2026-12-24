@@ -212,7 +212,95 @@ capability-diagnostic:
 .PHONY: verify charts
 verify:
 	python3 -m scripts.results --check
+	python3 -m phase2.report --check
+	python3 -m phase4.report
+	python3 -m checkpoint_study.report
+	python3 -m phase5.report
 	python3 -m scripts.check_public
 
 charts:
 	python3 -m scripts.results
+
+# Phase 2 is local inference only. Keep all raw batches in the private results directory.
+.PHONY: phase2-check phase2 phase2-report
+phase2-check:
+	HF_HUB_OFFLINE=1 $(PY) -m phase2.run --check
+
+phase2:
+	HF_HUB_OFFLINE=1 $(PY) -u -m phase2.run
+	$(MAKE) phase2-report
+
+phase2-report:
+	HF_HUB_OFFLINE=1 $(PY) -m phase2.report --export
+
+# Phase 3 prepares data only. The screen samples unmodified 7B on training prompts.
+.PHONY: phase3-audit phase3-screen phase3-data phase3-check
+phase3-audit:
+	HF_HUB_OFFLINE=1 $(PY) -m phase3.audit
+
+phase3-screen:
+	HF_HUB_OFFLINE=1 $(PY) -u -m phase3.screen
+
+phase3-data:
+	HF_HUB_OFFLINE=1 $(PY) -m phase3.prepare
+
+phase3-check:
+	HF_HUB_OFFLINE=1 $(PY) -m phase3.prepare --check
+
+# Phase 4 uses only the verified Phase 3 SFT files. No preference trainer is invoked.
+.PHONY: phase4-check phase4-train phase4-compare phase4-report
+phase4-check: phase3-check
+	HF_HUB_OFFLINE=1 $(PY) -m phase4.run check
+
+phase4-train: phase4-check
+	HF_HUB_OFFLINE=1 $(PY) -u -m phase4.run train
+
+phase4-compare:
+	HF_HUB_OFFLINE=1 $(PY) -u -m phase4.run compare
+	$(MAKE) phase4-report
+
+phase4-report:
+	HF_HUB_OFFLINE=1 $(PY) -m phase4.report --export
+
+# Diagnose saved 7B checkpoints without training or accessing reserved evaluation data.
+.PHONY: checkpoint-study checkpoint-report
+checkpoint-study:
+	HF_HUB_OFFLINE=1 caffeinate -i $(PY) -u -m checkpoint_study.run all
+	HF_HUB_OFFLINE=1 caffeinate -i $(PY) -u -m checkpoint_study.rename
+	$(MAKE) checkpoint-report
+
+checkpoint-report:
+	HF_HUB_OFFLINE=1 $(PY) -m checkpoint_study.report --export
+
+# Private hybrid dataset. No training or benchmark execution.
+.PHONY: hybrid-fetch hybrid-audit hybrid-build hybrid-check hybrid-data
+hybrid-fetch:
+	$(PY) -u -m hybrid.fetch
+
+hybrid-audit:
+	HF_HUB_OFFLINE=1 $(PY) -u -m hybrid.audit
+
+hybrid-build:
+	HF_HUB_OFFLINE=1 $(PY) -u -m hybrid.build
+	HF_HUB_OFFLINE=1 $(PY) -m scripts.hybrid_verify
+
+hybrid-check: hybrid-audit
+	HF_HUB_OFFLINE=1 $(PY) -u -m hybrid.build --check
+	HF_HUB_OFFLINE=1 $(PY) -m scripts.hybrid_verify
+
+hybrid-data:
+	$(MAKE) hybrid-fetch
+	$(MAKE) hybrid-audit
+	$(MAKE) hybrid-build
+
+# Matched supervised answer-token comparison, fresh 7B adapters only.
+.PHONY: phase5-check phase5 phase5-report
+phase5-check:
+	PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 $(PY) -u -m phase5.run check
+
+phase5:
+	PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 caffeinate -i $(PY) -u -m phase5.run all
+	$(MAKE) phase5-report
+
+phase5-report:
+	PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 $(PY) -m phase5.report --export

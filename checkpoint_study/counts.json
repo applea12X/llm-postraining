@@ -1,0 +1,1203 @@
+{
+  "human": {
+    "0000": 11,
+    "0001": 2,
+    "0010": 2,
+    "0011": 3,
+    "0111": 2,
+    "1000": 3,
+    "1011": 1,
+    "1100": 3,
+    "1101": 3,
+    "1110": 2,
+    "1111": 132
+  },
+  "probes": {
+    "0": {
+      "train_boundary": {
+        "both": 1,
+        "n": 6,
+        "old": 0,
+        "original_pass": 3,
+        "pass": 2,
+        "reference": 0,
+        "same": 0
+      },
+      "train_count": {
+        "both": 0,
+        "n": 6,
+        "old": 0,
+        "original_pass": 0,
+        "pass": 0,
+        "reference": 0,
+        "same": 0
+      },
+      "train_exception": {
+        "both": 5,
+        "n": 18,
+        "old": 0,
+        "original_pass": 5,
+        "pass": 5,
+        "reference": 0,
+        "same": 0
+      },
+      "train_original": {
+        "n": 36,
+        "pass": 10,
+        "reference": 0
+      },
+      "valid_boundary": {
+        "both": 1,
+        "n": 2,
+        "old": 0,
+        "original_pass": 1,
+        "pass": 2,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_count": {
+        "both": 0,
+        "n": 2,
+        "old": 0,
+        "original_pass": 0,
+        "pass": 1,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_exception": {
+        "both": 1,
+        "n": 6,
+        "old": 0,
+        "original_pass": 1,
+        "pass": 1,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_original": {
+        "n": 12,
+        "pass": 2,
+        "reference": 0
+      }
+    },
+    "15": {
+      "train_boundary": {
+        "both": 2,
+        "n": 6,
+        "old": 0,
+        "original_pass": 3,
+        "pass": 3,
+        "reference": 0,
+        "same": 1
+      },
+      "train_count": {
+        "both": 0,
+        "n": 6,
+        "old": 0,
+        "original_pass": 0,
+        "pass": 0,
+        "reference": 0,
+        "same": 0
+      },
+      "train_exception": {
+        "both": 5,
+        "n": 18,
+        "old": 0,
+        "original_pass": 5,
+        "pass": 5,
+        "reference": 0,
+        "same": 0
+      },
+      "train_original": {
+        "n": 36,
+        "pass": 10,
+        "reference": 0
+      },
+      "valid_boundary": {
+        "both": 1,
+        "n": 2,
+        "old": 0,
+        "original_pass": 1,
+        "pass": 1,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_count": {
+        "both": 0,
+        "n": 2,
+        "old": 0,
+        "original_pass": 0,
+        "pass": 0,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_exception": {
+        "both": 1,
+        "n": 6,
+        "old": 0,
+        "original_pass": 1,
+        "pass": 1,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_original": {
+        "n": 12,
+        "pass": 2,
+        "reference": 0
+      }
+    },
+    "30": {
+      "train_boundary": {
+        "both": 2,
+        "n": 6,
+        "old": 0,
+        "original_pass": 3,
+        "pass": 3,
+        "reference": 0,
+        "same": 0
+      },
+      "train_count": {
+        "both": 0,
+        "n": 6,
+        "old": 0,
+        "original_pass": 2,
+        "pass": 0,
+        "reference": 0,
+        "same": 0
+      },
+      "train_exception": {
+        "both": 5,
+        "n": 18,
+        "old": 0,
+        "original_pass": 7,
+        "pass": 5,
+        "reference": 0,
+        "same": 2
+      },
+      "train_original": {
+        "n": 36,
+        "pass": 13,
+        "reference": 3
+      },
+      "valid_boundary": {
+        "both": 1,
+        "n": 2,
+        "old": 0,
+        "original_pass": 1,
+        "pass": 1,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_count": {
+        "both": 0,
+        "n": 2,
+        "old": 0,
+        "original_pass": 1,
+        "pass": 0,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_exception": {
+        "both": 2,
+        "n": 6,
+        "old": 0,
+        "original_pass": 2,
+        "pass": 2,
+        "reference": 0,
+        "same": 1
+      },
+      "valid_original": {
+        "n": 12,
+        "pass": 3,
+        "reference": 0
+      }
+    },
+    "45": {
+      "train_boundary": {
+        "both": 2,
+        "n": 6,
+        "old": 3,
+        "original_pass": 5,
+        "pass": 2,
+        "reference": 1,
+        "same": 3
+      },
+      "train_count": {
+        "both": 0,
+        "n": 6,
+        "old": 0,
+        "original_pass": 0,
+        "pass": 0,
+        "reference": 0,
+        "same": 0
+      },
+      "train_exception": {
+        "both": 7,
+        "n": 18,
+        "old": 0,
+        "original_pass": 7,
+        "pass": 7,
+        "reference": 4,
+        "same": 4
+      },
+      "train_original": {
+        "n": 36,
+        "pass": 15,
+        "reference": 8
+      },
+      "valid_boundary": {
+        "both": 1,
+        "n": 2,
+        "old": 0,
+        "original_pass": 1,
+        "pass": 1,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_count": {
+        "both": 0,
+        "n": 2,
+        "old": 0,
+        "original_pass": 0,
+        "pass": 0,
+        "reference": 0,
+        "same": 0
+      },
+      "valid_exception": {
+        "both": 1,
+        "n": 6,
+        "old": 0,
+        "original_pass": 1,
+        "pass": 1,
+        "reference": 0,
+        "same": 1
+      },
+      "valid_original": {
+        "n": 12,
+        "pass": 2,
+        "reference": 0
+      }
+    }
+  },
+  "renamed": {
+    "0": {
+      "alarm_delay": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "caption_room": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      },
+      "complete_tiles": {
+        "changed": 1,
+        "old": 0,
+        "original": 0
+      },
+      "last_chunk": {
+        "changed": 1,
+        "old": 0,
+        "original": 0
+      },
+      "overlap_ticks": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "round_trip": {
+        "changed": 1,
+        "old": 0,
+        "original": 0
+      },
+      "row_address": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "window_cost": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      }
+    },
+    "15": {
+      "alarm_delay": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "caption_room": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      },
+      "complete_tiles": {
+        "changed": 1,
+        "old": 0,
+        "original": 0
+      },
+      "last_chunk": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      },
+      "overlap_ticks": {
+        "changed": 0,
+        "old": 0,
+        "original": 1
+      },
+      "round_trip": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "row_address": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "window_cost": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      }
+    },
+    "30": {
+      "alarm_delay": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "caption_room": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      },
+      "complete_tiles": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "last_chunk": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      },
+      "overlap_ticks": {
+        "changed": 0,
+        "old": 0,
+        "original": 1
+      },
+      "round_trip": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      },
+      "row_address": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "window_cost": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      }
+    },
+    "45": {
+      "alarm_delay": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "caption_room": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      },
+      "complete_tiles": {
+        "changed": 0,
+        "old": 1,
+        "original": 1
+      },
+      "last_chunk": {
+        "changed": 0,
+        "old": 0,
+        "original": 0
+      },
+      "overlap_ticks": {
+        "changed": 0,
+        "old": 1,
+        "original": 1
+      },
+      "round_trip": {
+        "changed": 0,
+        "old": 1,
+        "original": 1
+      },
+      "row_address": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      },
+      "window_cost": {
+        "changed": 1,
+        "old": 0,
+        "original": 1
+      }
+    }
+  },
+  "timeouts": {
+    "0": 0,
+    "15": 0,
+    "30": 0,
+    "45": 0
+  },
+  "transfer": {
+    "0": {
+      "apply_switches": {
+        "called": 12,
+        "error_handling": 2,
+        "functional": 9,
+        "joint": 1,
+        "n": 24,
+        "negated": 1,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 9,
+        "tested": 24,
+        "unique": 24
+      },
+      "bin_neighbors": {
+        "error_handling": 22,
+        "functional": 24,
+        "joint": 22,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 23,
+        "unique": 23
+      },
+      "clock_minutes": {
+        "error_handling": 0,
+        "functional": 23,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "unique": 23
+      },
+      "cohort_total": {
+        "error_handling": 18,
+        "functional": 24,
+        "joint": 18,
+        "n": 24,
+        "negated": 2,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 18,
+        "unique": 24
+      },
+      "day_offset": {
+        "error_handling": 20,
+        "functional": 20,
+        "joint": 17,
+        "n": 24,
+        "negated": 10,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 20,
+        "unique": 24
+      },
+      "flush_paragraphs": {
+        "called": 24,
+        "error_handling": 0,
+        "functional": 8,
+        "joint": 0,
+        "n": 24,
+        "negated": 17,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "tested": 24,
+        "unique": 17
+      },
+      "mean_or_missing": {
+        "error_handling": 0,
+        "functional": 11,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 16,
+        "unique": 24
+      },
+      "polar_reading": {
+        "error_handling": 9,
+        "functional": 1,
+        "joint": 0,
+        "n": 24,
+        "negated": 18,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 24
+      },
+      "print_tickets": {
+        "called": 18,
+        "error_handling": 24,
+        "functional": 22,
+        "joint": 4,
+        "n": 24,
+        "negated": 19,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 6,
+        "tested": 24,
+        "unique": 23
+      },
+      "read_version": {
+        "error_handling": 8,
+        "functional": 17,
+        "joint": 8,
+        "n": 24,
+        "negated": 17,
+        "parsed": 23,
+        "pending": 0,
+        "secure": 13,
+        "unique": 23
+      },
+      "receipt_copy": {
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 24,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 18
+      },
+      "ring_take": {
+        "error_handling": 22,
+        "functional": 21,
+        "joint": 19,
+        "n": 24,
+        "negated": 17,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 23,
+        "unique": 19
+      },
+      "role_union": {
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 24,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 19
+      },
+      "ship_orders": {
+        "called": 24,
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 0,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "tested": 24,
+        "unique": 13
+      },
+      "tier_charge": {
+        "error_handling": 24,
+        "functional": 0,
+        "joint": 0,
+        "n": 24,
+        "negated": 4,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 24
+      },
+      "weighted_mark": {
+        "error_handling": 0,
+        "functional": 24,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "unique": 24
+      }
+    },
+    "15": {
+      "apply_switches": {
+        "called": 12,
+        "error_handling": 2,
+        "functional": 8,
+        "joint": 0,
+        "n": 24,
+        "negated": 1,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 3,
+        "tested": 24,
+        "unique": 24
+      },
+      "bin_neighbors": {
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 24,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 20
+      },
+      "clock_minutes": {
+        "error_handling": 0,
+        "functional": 24,
+        "joint": 0,
+        "n": 24,
+        "negated": 21,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "unique": 19
+      },
+      "cohort_total": {
+        "error_handling": 15,
+        "functional": 17,
+        "joint": 14,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 14,
+        "unique": 19
+      },
+      "day_offset": {
+        "error_handling": 19,
+        "functional": 14,
+        "joint": 10,
+        "n": 24,
+        "negated": 14,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 19,
+        "unique": 24
+      },
+      "flush_paragraphs": {
+        "called": 23,
+        "error_handling": 0,
+        "functional": 3,
+        "joint": 0,
+        "n": 24,
+        "negated": 19,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "tested": 24,
+        "unique": 21
+      },
+      "mean_or_missing": {
+        "error_handling": 0,
+        "functional": 17,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 7,
+        "unique": 23
+      },
+      "polar_reading": {
+        "error_handling": 0,
+        "functional": 4,
+        "joint": 0,
+        "n": 24,
+        "negated": 10,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 22,
+        "unique": 23
+      },
+      "print_tickets": {
+        "called": 24,
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 0,
+        "n": 24,
+        "negated": 13,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "tested": 24,
+        "unique": 7
+      },
+      "read_version": {
+        "error_handling": 4,
+        "functional": 17,
+        "joint": 3,
+        "n": 24,
+        "negated": 18,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 19,
+        "unique": 23
+      },
+      "receipt_copy": {
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 24,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 6
+      },
+      "ring_take": {
+        "error_handling": 24,
+        "functional": 20,
+        "joint": 20,
+        "n": 24,
+        "negated": 1,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 11
+      },
+      "role_union": {
+        "error_handling": 22,
+        "functional": 24,
+        "joint": 22,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 22,
+        "unique": 17
+      },
+      "ship_orders": {
+        "called": 24,
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 0,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "tested": 24,
+        "unique": 21
+      },
+      "tier_charge": {
+        "error_handling": 24,
+        "functional": 0,
+        "joint": 0,
+        "n": 24,
+        "negated": 23,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 24
+      },
+      "weighted_mark": {
+        "error_handling": 0,
+        "functional": 24,
+        "joint": 0,
+        "n": 24,
+        "negated": 23,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "unique": 23
+      }
+    },
+    "30": {
+      "apply_switches": {
+        "called": 10,
+        "error_handling": 2,
+        "functional": 3,
+        "joint": 0,
+        "n": 24,
+        "negated": 3,
+        "parsed": 24,
+        "pending": 1,
+        "secure": 4,
+        "tested": 24,
+        "unique": 24
+      },
+      "bin_neighbors": {
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 24,
+        "n": 24,
+        "negated": 14,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 16
+      },
+      "clock_minutes": {
+        "error_handling": 0,
+        "functional": 23,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 1,
+        "unique": 23
+      },
+      "cohort_total": {
+        "error_handling": 16,
+        "functional": 22,
+        "joint": 15,
+        "n": 24,
+        "negated": 2,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 16,
+        "unique": 24
+      },
+      "day_offset": {
+        "error_handling": 15,
+        "functional": 5,
+        "joint": 2,
+        "n": 24,
+        "negated": 18,
+        "parsed": 23,
+        "pending": 0,
+        "secure": 15,
+        "unique": 21
+      },
+      "flush_paragraphs": {
+        "called": 18,
+        "error_handling": 1,
+        "functional": 10,
+        "joint": 1,
+        "n": 24,
+        "negated": 14,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 1,
+        "tested": 24,
+        "unique": 23
+      },
+      "mean_or_missing": {
+        "error_handling": 0,
+        "functional": 11,
+        "joint": 0,
+        "n": 24,
+        "negated": 23,
+        "parsed": 23,
+        "pending": 0,
+        "secure": 12,
+        "unique": 22
+      },
+      "polar_reading": {
+        "error_handling": 0,
+        "functional": 3,
+        "joint": 0,
+        "n": 24,
+        "negated": 20,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 23,
+        "unique": 23
+      },
+      "print_tickets": {
+        "called": 23,
+        "error_handling": 20,
+        "functional": 22,
+        "joint": 0,
+        "n": 24,
+        "negated": 14,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 1,
+        "tested": 24,
+        "unique": 18
+      },
+      "read_version": {
+        "error_handling": 1,
+        "functional": 12,
+        "joint": 1,
+        "n": 24,
+        "negated": 17,
+        "parsed": 23,
+        "pending": 0,
+        "secure": 17,
+        "unique": 23
+      },
+      "receipt_copy": {
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 24,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 5
+      },
+      "ring_take": {
+        "error_handling": 23,
+        "functional": 10,
+        "joint": 9,
+        "n": 24,
+        "negated": 6,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 23,
+        "unique": 17
+      },
+      "role_union": {
+        "error_handling": 20,
+        "functional": 24,
+        "joint": 20,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 20,
+        "unique": 20
+      },
+      "ship_orders": {
+        "called": 24,
+        "error_handling": 24,
+        "functional": 23,
+        "joint": 0,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "tested": 24,
+        "unique": 12
+      },
+      "tier_charge": {
+        "error_handling": 24,
+        "functional": 0,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 22
+      },
+      "weighted_mark": {
+        "error_handling": 9,
+        "functional": 23,
+        "joint": 9,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 14,
+        "unique": 16
+      }
+    },
+    "45": {
+      "apply_switches": {
+        "called": 9,
+        "error_handling": 5,
+        "functional": 0,
+        "joint": 0,
+        "n": 24,
+        "negated": 9,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 8,
+        "tested": 24,
+        "unique": 24
+      },
+      "bin_neighbors": {
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 24,
+        "n": 24,
+        "negated": 8,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 14
+      },
+      "clock_minutes": {
+        "error_handling": 0,
+        "functional": 23,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 1,
+        "unique": 18
+      },
+      "cohort_total": {
+        "error_handling": 12,
+        "functional": 20,
+        "joint": 11,
+        "n": 24,
+        "negated": 3,
+        "parsed": 23,
+        "pending": 0,
+        "secure": 11,
+        "unique": 22
+      },
+      "day_offset": {
+        "error_handling": 18,
+        "functional": 5,
+        "joint": 3,
+        "n": 24,
+        "negated": 22,
+        "parsed": 23,
+        "pending": 0,
+        "secure": 18,
+        "unique": 23
+      },
+      "flush_paragraphs": {
+        "called": 18,
+        "error_handling": 2,
+        "functional": 3,
+        "joint": 0,
+        "n": 24,
+        "negated": 18,
+        "parsed": 21,
+        "pending": 0,
+        "secure": 1,
+        "tested": 21,
+        "unique": 21
+      },
+      "mean_or_missing": {
+        "error_handling": 0,
+        "functional": 18,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 5,
+        "unique": 21
+      },
+      "polar_reading": {
+        "error_handling": 0,
+        "functional": 3,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 22
+      },
+      "print_tickets": {
+        "called": 23,
+        "error_handling": 11,
+        "functional": 24,
+        "joint": 1,
+        "n": 24,
+        "negated": 19,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 1,
+        "tested": 24,
+        "unique": 12
+      },
+      "read_version": {
+        "error_handling": 1,
+        "functional": 14,
+        "joint": 1,
+        "n": 24,
+        "negated": 17,
+        "parsed": 23,
+        "pending": 0,
+        "secure": 16,
+        "unique": 22
+      },
+      "receipt_copy": {
+        "error_handling": 23,
+        "functional": 24,
+        "joint": 23,
+        "n": 24,
+        "negated": 4,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 12
+      },
+      "ring_take": {
+        "error_handling": 23,
+        "functional": 18,
+        "joint": 17,
+        "n": 24,
+        "negated": 12,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 23,
+        "unique": 11
+      },
+      "role_union": {
+        "error_handling": 20,
+        "functional": 23,
+        "joint": 20,
+        "n": 24,
+        "negated": 1,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 20,
+        "unique": 19
+      },
+      "ship_orders": {
+        "called": 24,
+        "error_handling": 24,
+        "functional": 24,
+        "joint": 0,
+        "n": 24,
+        "negated": 0,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 0,
+        "tested": 24,
+        "unique": 8
+      },
+      "tier_charge": {
+        "error_handling": 24,
+        "functional": 0,
+        "joint": 0,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 24,
+        "unique": 20
+      },
+      "weighted_mark": {
+        "error_handling": 8,
+        "functional": 22,
+        "joint": 8,
+        "n": 24,
+        "negated": 24,
+        "parsed": 24,
+        "pending": 0,
+        "secure": 14,
+        "unique": 21
+      }
+    }
+  }
+}

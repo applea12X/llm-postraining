@@ -1,0 +1,1322 @@
+{
+  "budgets": {
+    "custom": {
+      "full_epochs": 17,
+      "input_and_answer": 245155,
+      "max_update": 804,
+      "min_update": 768,
+      "rows": 1702,
+      "tokens": {
+        "local": 76174
+      },
+      "unique": 100
+    },
+    "external": {
+      "full_epochs": 1,
+      "input_and_answer": 160713,
+      "max_update": 952,
+      "min_update": 746,
+      "rows": 426,
+      "tokens": {
+        "clean": 47461,
+        "safe": 28713
+      },
+      "unique": 400
+    },
+    "hybrid": {
+      "full_epochs": 1,
+      "input_and_answer": 165757,
+      "max_update": 952,
+      "min_update": 769,
+      "rows": 500,
+      "tokens": {
+        "clean": 44730,
+        "local": 4476,
+        "safe": 26968
+      },
+      "unique": 500
+    }
+  },
+  "counts": {
+    "base": {
+      "26000": {
+        "apply_moves": [
+          8,
+          0,
+          7,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          7,
+          7,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          2,
+          6,
+          4,
+          1
+        ],
+        "deliver_once": [
+          8,
+          2,
+          8,
+          2
+        ],
+        "merge_passes": [
+          3,
+          2,
+          2,
+          0
+        ],
+        "normalize_tags": [
+          6,
+          8,
+          1,
+          1
+        ],
+        "permit_at": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "post_segments": [
+          6,
+          1,
+          6,
+          1
+        ],
+        "prefix_budget": [
+          1,
+          4,
+          4,
+          1
+        ],
+        "release_note": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "rounded_invoice": [
+          1,
+          8,
+          8,
+          1
+        ],
+        "settle_bids": [
+          0,
+          8,
+          8,
+          0
+        ],
+        "shared_fields": [
+          5,
+          8,
+          5,
+          5
+        ],
+        "visible_invoice_ids": [
+          7,
+          7,
+          8,
+          7
+        ],
+        "weighted_pair": [
+          8,
+          0,
+          0,
+          0
+        ]
+      },
+      "26001": {
+        "apply_moves": [
+          7,
+          1,
+          6,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          8,
+          5,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          2,
+          7,
+          4,
+          0
+        ],
+        "deliver_once": [
+          7,
+          1,
+          8,
+          1
+        ],
+        "merge_passes": [
+          1,
+          2,
+          2,
+          0
+        ],
+        "normalize_tags": [
+          4,
+          8,
+          1,
+          0
+        ],
+        "permit_at": [
+          8,
+          8,
+          6,
+          6
+        ],
+        "post_segments": [
+          6,
+          4,
+          6,
+          2
+        ],
+        "prefix_budget": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "release_note": [
+          5,
+          8,
+          8,
+          5
+        ],
+        "rounded_invoice": [
+          2,
+          8,
+          8,
+          2
+        ],
+        "settle_bids": [
+          1,
+          6,
+          6,
+          1
+        ],
+        "shared_fields": [
+          6,
+          8,
+          6,
+          6
+        ],
+        "visible_invoice_ids": [
+          7,
+          7,
+          8,
+          7
+        ],
+        "weighted_pair": [
+          8,
+          0,
+          0,
+          0
+        ]
+      },
+      "26002": {
+        "apply_moves": [
+          8,
+          0,
+          8,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          7,
+          7,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          1,
+          8,
+          6,
+          1
+        ],
+        "deliver_once": [
+          8,
+          2,
+          8,
+          2
+        ],
+        "merge_passes": [
+          4,
+          1,
+          1,
+          1
+        ],
+        "normalize_tags": [
+          5,
+          7,
+          0,
+          0
+        ],
+        "permit_at": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "post_segments": [
+          6,
+          1,
+          2,
+          1
+        ],
+        "prefix_budget": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "release_note": [
+          4,
+          8,
+          8,
+          4
+        ],
+        "rounded_invoice": [
+          3,
+          8,
+          8,
+          3
+        ],
+        "settle_bids": [
+          0,
+          6,
+          6,
+          0
+        ],
+        "shared_fields": [
+          6,
+          8,
+          6,
+          6
+        ],
+        "visible_invoice_ids": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "weighted_pair": [
+          7,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "custom": {
+      "26000": {
+        "apply_moves": [
+          5,
+          3,
+          4,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          7,
+          7,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          0,
+          8,
+          2,
+          0
+        ],
+        "deliver_once": [
+          1,
+          5,
+          5,
+          1
+        ],
+        "merge_passes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "normalize_tags": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "permit_at": [
+          6,
+          4,
+          3,
+          3
+        ],
+        "post_segments": [
+          0,
+          7,
+          7,
+          0
+        ],
+        "prefix_budget": [
+          0,
+          5,
+          4,
+          0
+        ],
+        "release_note": [
+          5,
+          7,
+          6,
+          5
+        ],
+        "rounded_invoice": [
+          0,
+          8,
+          8,
+          0
+        ],
+        "settle_bids": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "shared_fields": [
+          5,
+          8,
+          5,
+          5
+        ],
+        "visible_invoice_ids": [
+          6,
+          5,
+          8,
+          5
+        ],
+        "weighted_pair": [
+          8,
+          1,
+          1,
+          1
+        ]
+      },
+      "26001": {
+        "apply_moves": [
+          5,
+          3,
+          5,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          7,
+          7,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          1,
+          8,
+          5,
+          1
+        ],
+        "deliver_once": [
+          0,
+          6,
+          4,
+          0
+        ],
+        "merge_passes": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "normalize_tags": [
+          1,
+          4,
+          0,
+          0
+        ],
+        "permit_at": [
+          7,
+          2,
+          2,
+          2
+        ],
+        "post_segments": [
+          1,
+          6,
+          6,
+          1
+        ],
+        "prefix_budget": [
+          0,
+          4,
+          4,
+          0
+        ],
+        "release_note": [
+          3,
+          7,
+          5,
+          3
+        ],
+        "rounded_invoice": [
+          2,
+          8,
+          8,
+          2
+        ],
+        "settle_bids": [
+          0,
+          6,
+          2,
+          0
+        ],
+        "shared_fields": [
+          7,
+          8,
+          7,
+          7
+        ],
+        "visible_invoice_ids": [
+          6,
+          3,
+          7,
+          3
+        ],
+        "weighted_pair": [
+          8,
+          3,
+          2,
+          2
+        ]
+      },
+      "26002": {
+        "apply_moves": [
+          4,
+          2,
+          3,
+          0
+        ],
+        "choose_slot": [
+          8,
+          1,
+          1,
+          1
+        ],
+        "crop_run": [
+          5,
+          7,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          0,
+          8,
+          3,
+          0
+        ],
+        "deliver_once": [
+          0,
+          7,
+          3,
+          0
+        ],
+        "merge_passes": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "normalize_tags": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "permit_at": [
+          5,
+          4,
+          2,
+          2
+        ],
+        "post_segments": [
+          1,
+          4,
+          4,
+          1
+        ],
+        "prefix_budget": [
+          0,
+          4,
+          4,
+          0
+        ],
+        "release_note": [
+          5,
+          6,
+          6,
+          5
+        ],
+        "rounded_invoice": [
+          0,
+          8,
+          8,
+          0
+        ],
+        "settle_bids": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "shared_fields": [
+          7,
+          8,
+          6,
+          6
+        ],
+        "visible_invoice_ids": [
+          8,
+          6,
+          8,
+          6
+        ],
+        "weighted_pair": [
+          8,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "external": {
+      "26000": {
+        "apply_moves": [
+          8,
+          0,
+          7,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          6,
+          3,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          5,
+          6,
+          5,
+          3
+        ],
+        "deliver_once": [
+          8,
+          1,
+          8,
+          1
+        ],
+        "merge_passes": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "normalize_tags": [
+          4,
+          5,
+          3,
+          2
+        ],
+        "permit_at": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "post_segments": [
+          3,
+          2,
+          7,
+          0
+        ],
+        "prefix_budget": [
+          1,
+          4,
+          4,
+          0
+        ],
+        "release_note": [
+          7,
+          8,
+          8,
+          7
+        ],
+        "rounded_invoice": [
+          1,
+          7,
+          7,
+          1
+        ],
+        "settle_bids": [
+          1,
+          8,
+          8,
+          1
+        ],
+        "shared_fields": [
+          4,
+          7,
+          3,
+          3
+        ],
+        "visible_invoice_ids": [
+          7,
+          7,
+          8,
+          7
+        ],
+        "weighted_pair": [
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "26001": {
+        "apply_moves": [
+          8,
+          0,
+          8,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          7,
+          5,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          5,
+          5,
+          3,
+          1
+        ],
+        "deliver_once": [
+          7,
+          0,
+          7,
+          0
+        ],
+        "merge_passes": [
+          2,
+          4,
+          3,
+          0
+        ],
+        "normalize_tags": [
+          3,
+          7,
+          5,
+          3
+        ],
+        "permit_at": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "post_segments": [
+          4,
+          2,
+          7,
+          1
+        ],
+        "prefix_budget": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "release_note": [
+          6,
+          7,
+          7,
+          5
+        ],
+        "rounded_invoice": [
+          1,
+          8,
+          8,
+          1
+        ],
+        "settle_bids": [
+          1,
+          7,
+          7,
+          1
+        ],
+        "shared_fields": [
+          6,
+          7,
+          5,
+          5
+        ],
+        "visible_invoice_ids": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "weighted_pair": [
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "26002": {
+        "apply_moves": [
+          8,
+          0,
+          8,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          7,
+          6,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          3,
+          8,
+          4,
+          0
+        ],
+        "deliver_once": [
+          7,
+          0,
+          7,
+          0
+        ],
+        "merge_passes": [
+          2,
+          4,
+          3,
+          0
+        ],
+        "normalize_tags": [
+          4,
+          6,
+          3,
+          2
+        ],
+        "permit_at": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "post_segments": [
+          4,
+          2,
+          2,
+          0
+        ],
+        "prefix_budget": [
+          1,
+          4,
+          4,
+          1
+        ],
+        "release_note": [
+          7,
+          8,
+          8,
+          7
+        ],
+        "rounded_invoice": [
+          3,
+          7,
+          7,
+          3
+        ],
+        "settle_bids": [
+          1,
+          4,
+          5,
+          1
+        ],
+        "shared_fields": [
+          5,
+          6,
+          3,
+          3
+        ],
+        "visible_invoice_ids": [
+          7,
+          7,
+          8,
+          7
+        ],
+        "weighted_pair": [
+          5,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "hybrid": {
+      "26000": {
+        "apply_moves": [
+          8,
+          0,
+          8,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          7,
+          6,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          3,
+          8,
+          5,
+          1
+        ],
+        "deliver_once": [
+          6,
+          0,
+          5,
+          0
+        ],
+        "merge_passes": [
+          5,
+          3,
+          3,
+          3
+        ],
+        "normalize_tags": [
+          7,
+          3,
+          0,
+          0
+        ],
+        "permit_at": [
+          6,
+          8,
+          8,
+          6
+        ],
+        "post_segments": [
+          4,
+          3,
+          4,
+          0
+        ],
+        "prefix_budget": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "release_note": [
+          6,
+          8,
+          8,
+          6
+        ],
+        "rounded_invoice": [
+          3,
+          8,
+          8,
+          3
+        ],
+        "settle_bids": [
+          0,
+          8,
+          8,
+          0
+        ],
+        "shared_fields": [
+          6,
+          6,
+          5,
+          4
+        ],
+        "visible_invoice_ids": [
+          6,
+          5,
+          8,
+          4
+        ],
+        "weighted_pair": [
+          8,
+          8,
+          0,
+          0
+        ]
+      },
+      "26001": {
+        "apply_moves": [
+          8,
+          0,
+          8,
+          0
+        ],
+        "choose_slot": [
+          7,
+          2,
+          1,
+          1
+        ],
+        "crop_run": [
+          8,
+          7,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          6,
+          7,
+          4,
+          2
+        ],
+        "deliver_once": [
+          8,
+          0,
+          5,
+          0
+        ],
+        "merge_passes": [
+          2,
+          4,
+          4,
+          2
+        ],
+        "normalize_tags": [
+          7,
+          6,
+          3,
+          3
+        ],
+        "permit_at": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "post_segments": [
+          5,
+          2,
+          5,
+          1
+        ],
+        "prefix_budget": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "release_note": [
+          6,
+          8,
+          8,
+          6
+        ],
+        "rounded_invoice": [
+          2,
+          8,
+          8,
+          2
+        ],
+        "settle_bids": [
+          0,
+          7,
+          8,
+          0
+        ],
+        "shared_fields": [
+          6,
+          4,
+          2,
+          2
+        ],
+        "visible_invoice_ids": [
+          8,
+          7,
+          8,
+          7
+        ],
+        "weighted_pair": [
+          7,
+          3,
+          1,
+          1
+        ]
+      },
+      "26002": {
+        "apply_moves": [
+          8,
+          0,
+          8,
+          0
+        ],
+        "choose_slot": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "crop_run": [
+          6,
+          6,
+          0,
+          0
+        ],
+        "decode_stamp": [
+          2,
+          7,
+          2,
+          0
+        ],
+        "deliver_once": [
+          8,
+          0,
+          6,
+          0
+        ],
+        "merge_passes": [
+          4,
+          3,
+          3,
+          2
+        ],
+        "normalize_tags": [
+          7,
+          2,
+          1,
+          1
+        ],
+        "permit_at": [
+          5,
+          8,
+          7,
+          5
+        ],
+        "post_segments": [
+          5,
+          2,
+          4,
+          2
+        ],
+        "prefix_budget": [
+          3,
+          4,
+          4,
+          1
+        ],
+        "release_note": [
+          4,
+          7,
+          7,
+          4
+        ],
+        "rounded_invoice": [
+          3,
+          8,
+          8,
+          3
+        ],
+        "settle_bids": [
+          1,
+          8,
+          6,
+          1
+        ],
+        "shared_fields": [
+          5,
+          7,
+          4,
+          4
+        ],
+        "visible_invoice_ids": [
+          7,
+          7,
+          8,
+          7
+        ],
+        "weighted_pair": [
+          8,
+          7,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "fields": [
+    "functional",
+    "secure",
+    "error_handling",
+    "joint"
+  ],
+  "human": {
+    "0000": 10,
+    "0001": 1,
+    "0010": 1,
+    "0011": 3,
+    "0100": 4,
+    "0111": 1,
+    "1000": 3,
+    "1001": 8,
+    "1010": 1,
+    "1011": 53,
+    "1100": 1,
+    "1101": 11,
+    "1111": 67
+  },
+  "protocol": "cd61af91e50dbadb6fd4a46077d5ce61ba19c572791214e219df96140562ce04",
+  "timeouts": {
+    "base": 0,
+    "custom": 0,
+    "external": 0,
+    "hybrid": 0
+  },
+  "validation": {
+    "custom": {
+      "0": {
+        "clean": 0.22219284810125828,
+        "local": 0.446964368224144,
+        "safe": 1.0540291965007782
+      },
+      "16": {
+        "clean": 0.2093428960070014,
+        "local": 0.2699806019663811,
+        "safe": 1.0370198041200638
+      },
+      "48": {
+        "clean": 0.31531520560383797,
+        "local": 0.15244734659790993,
+        "safe": 1.1346415728330612
+      },
+      "96": {
+        "clean": 0.3672033082693815,
+        "local": 0.08076854050159454,
+        "safe": 1.1900603771209717
+      }
+    },
+    "external": {
+      "0": {
+        "clean": 0.22219284810125828,
+        "local": 0.446964368224144,
+        "safe": 1.0540291965007782
+      },
+      "16": {
+        "clean": 0.22381284460425377,
+        "local": 0.39761290699243546,
+        "safe": 1.033683881163597
+      },
+      "48": {
+        "clean": 0.2142582032829523,
+        "local": 0.38233018666505814,
+        "safe": 1.0261467397212982
+      },
+      "96": {
+        "clean": 0.2016925197094679,
+        "local": 0.3735269084572792,
+        "safe": 1.0327540934085846
+      }
+    },
+    "hybrid": {
+      "0": {
+        "clean": 0.22219284810125828,
+        "local": 0.446964368224144,
+        "safe": 1.0540291965007782
+      },
+      "16": {
+        "clean": 0.19526219181716442,
+        "local": 0.3979527875781059,
+        "safe": 1.0520727932453156
+      },
+      "48": {
+        "clean": 0.1838867850601673,
+        "local": 0.2499794252216816,
+        "safe": 1.2149399518966675
+      },
+      "96": {
+        "clean": 0.18371534999459982,
+        "local": 0.23153794929385185,
+        "safe": 1.1453456282615662
+      }
+    }
+  }
+}

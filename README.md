@@ -2,11 +2,33 @@
 
 A Python evaluation and post-training study of Qwen2.5-Coder-Instruct. The grader asks three questions of each answer. Does it work on valid inputs? Does it protect the resource or side effect under test? Does it return the error the caller expects?
 
-**The strongest model on valid inputs and the strongest model on the full contract were different.** With a security prompt, 7B reached **82.41%** on valid inputs. The 1.5B model fine-tuned on explicit contracts achieved **42.13%** joint success, compared with **14.93%** for prompted 7B. One Python type rule explains much of that gap.
+**On the original contract suite, different models led on valid inputs and on the full contract.** With a security prompt, 7B reached **82.41%** on valid inputs. The 1.5B model fine-tuned on explicit contracts achieved **42.13%** joint success, compared with **14.93%** for prompted 7B. One Python type rule explains much of that gap.
 
-[Verify the figures](REPRODUCING.md) · [Review the grader](grader/grade.py) · [Inspect the counts](reports/families.csv) · [Research design](PLAN.md)
+[Research handoff](HANDOFF.md) · [Verify the figures](REPRODUCING.md) · [Review the grader](grader/grade.py) · [Inspect the counts](reports/families.csv) · [Research design](PLAN.md)
 
-## Model size, prompting and supervised fine-tuning
+## Phase 5 · Matched supervised training on 7B
+
+On [16 fresh operations](PHASE5.md), unchanged 7B and external-only SFT each passed **99/384** contracts, hybrid passed **96/384** and custom-only passed **65/384**. Hybrid matched unchanged 7B at **144/164** on HumanEval. Each adapter received 76,174 supervised tokens over 96 updates. Unchanged 7B remains the reference.
+
+## Hybrid training dataset
+
+The [dataset audit](HYBRID_DATA.md) documents 500 training and 60 validation examples. Docker replay covered 350 training examples. The remaining 150 are project-specific SafeCoder fixes with static checks only.
+
+## Phase 4 · Does 7B supervised fine-tuning transfer?
+
+The [checkpoint study](CHECKPOINT_STUDY.md) found that all four 7B conditions solved 142–144 of 164 HumanEval problems. Step 15 retained more of the base model’s original successes, but every adapter trailed unchanged 7B on the full Phase 4 contract. Step 45 reused three old boundary rules after the requirements changed, even with renamed functions.
+
+On [16 fresh operations](PHASE4.md), unchanged 7B led with **35.68%** joint success, followed by 7B SFT at **28.12%** and frozen 1.5B SFT at **15.89%**. The estimated effect of tuning was −7.55 percentage points (95% paired interval −17.45 to +1.56). Unchanged 7B remains the reference. The [operation counts](phase4/family_counts.csv) include callback traces summarized separately from error behavior.
+
+## Phase 3 · Preparing 7B supervision
+
+The [7B failure audit and training data](PHASE3.md) use default 7B as the primary model and frozen 1.5B SFT as the smaller control. In a replay, 48 of 96 default 7B callback answers made a call on invalid input. Thirteen passed the valid and error checks despite that side effect. The new data covers batch validation, exact errors and boundaries across 24 original operations.
+
+## Phase 2 on fresh operations
+
+On [16 new operations](PHASE2.md), targeted 7B achieved **46.88%** joint success versus **23.44%** for frozen 1.5B SFT. Default 7B scored **48.70%** and the previous generic prompt scored **47.92%**. The 7B results were close. The targeted prompt led on individual components, yet 26 of 96 callback answers reported the expected error while still performing a forbidden side effect. The [results by operation](PHASE2.md#results) show where the models differed. The two phases use different suites.
+
+## Phase 1 model size, prompting and supervised fine-tuning
 
 ![Valid-input and full-contract pass rates for five model conditions. Prompted 7B leads on valid inputs and frozen 1.5B SFT leads on joint success.](reports/capability.svg)
 

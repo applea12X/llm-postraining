@@ -1,0 +1,21 @@
+# Always pass the local pinned BF16 snapshot through phase4.run.
+model: Qwen/Qwen2.5-Coder-7B-Instruct
+train: true
+data: results/phase3/dataset/sft
+fine_tune_type: lora
+adapter_path: adapters/phase4_7b_sft
+mask_prompt: true
+num_layers: 16
+batch_size: 4
+iters: 45
+learning_rate: 1.0e-5
+steps_per_report: 5
+steps_per_eval: 15
+val_batches: -1
+save_every: 15
+max_seq_length: 512
+seed: 0
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.0
