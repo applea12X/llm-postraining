@@ -11,7 +11,7 @@ from phase8 import evaluate as e
 from . import evaluate as v
 
 DOC, COUNTS, MARK = Path("PHASE9.md"), Path("phase9/counts.json"), "<!-- phase9 -->"
-ARM, STRONGER, PHASE8 = "a7_avg_s8", "a7_avg_s10", "a4_avg_s8"
+ARM, STRONGER, FAILED, PHASE8 = "a7_avg_s8", "a7_avg_s10", "a5_avg_s8", "a4_avg_s8"
 TASKS = dict(held=34, cweval=24, contracts=32, vuln_dev=36)
 # CWEval tasks whose pattern Phase 9 training tasks were written for after Phase 8 missed them.
 TARGETED = ("022_2", "095_0", "643_0")
@@ -64,8 +64,8 @@ def export():
         final={s: {a: sampled(root, a, s) for a in ("base", ARM)} for s in v.SAMPLED},
         paired=dict(human=paired(root, ARM, "human"), general_final=paired(root, ARM, "general_final"),
                     general_stripped=paired(root/"stripped", ARM, "general_final")),
-        development={a: sampled(dev, a, "vuln_dev") for a in ("base", PHASE8, STRONGER, ARM)},
-        development_general={a: paired(dev, a, "general_dev") for a in (PHASE8, STRONGER, ARM)})
+        development={a: sampled(dev, a, "vuln_dev") for a in ("base", PHASE8, FAILED, STRONGER, ARM)},
+        development_general={a: paired(dev, a, "general_dev") for a in (PHASE8, FAILED, STRONGER, ARM)})
 
 
 def validate(d):
@@ -81,16 +81,6 @@ def validate(d):
         raise ValueError("Wrong paired total")
     if any(sum(x.values()) != 100 for x in d["development_general"].values()):
         raise ValueError("Wrong development total")
-
-
-def untargeted(d, measure):
-    """CWEval change without the targeted tasks, quoted in the Scope section."""
-    x = {a: {t: c for t, c in rows_.items() if t not in TARGETED} for a, rows_ in d["final"]["cweval"].items()}
-    if len(x["base"]) != TASKS["cweval"]-len(TARGETED):
-        raise ValueError("Targeted CWEval tasks not found")
-    i = KEYS.index(measure)
-    r = e.compare(flat(x["base"], i), flat(x[ARM], i), "x")
-    return f"{100*r[2]:+.1f}{{}} [{100*r[3]:+.1f}, {100*r[4]:+.1f}]"
 
 
 def tables(d):
@@ -119,6 +109,10 @@ def tables(d):
     out += ["", "**Limits set before training**", "", "| Measure | Limit | Result | Met |", "|---|---|---:|---|"]
     out += [f"| {a} | {b} | {pts(c)} | {'yes' if ok else '**no**'} |" for a, b, c, ok in v.gates(got)]
     out += ["", "**New security tasks by request format**", "", *head, *split]
+    rest = {a: {t: c for t, c in x.items() if t not in TARGETED} for a, x in final["cweval"].items()}
+    if len(rest["base"]) != TASKS["cweval"]-len(TARGETED):
+        raise ValueError("Targeted CWEval tasks not found")
+    out += ["", "**CWEval without the three tasks whose pattern was targeted**", "", *head, *rows(rest, "21 CWEval tasks")]
     out += ["", "**Development scores**", "", "| Adapter | Working | Secure | Both | Ordinary coding |",
             "|---|---:|---:|---:|---:|"]
     total = TASKS["vuln_dev"]*v.design.SAMPLES
@@ -140,8 +134,6 @@ if __name__ == "__main__":
     text = DOC.read_text().split(MARK)
     if len(text) != 3:
         raise SystemExit("PHASE9.md needs two table markers")
-    if any(untargeted(d, k).format(u) not in text[2] for k, u in (("joint", " points"), ("functional", ""))):
-        raise SystemExit("PHASE9.md scope numbers are stale")
     new = MARK.join([text[0], "\n"+tables(d)+"\n", text[2]])
     if DOC.read_text() != new:
         if not write:

@@ -10,10 +10,20 @@ Post-training for Qwen2.5-Coder-7B-Instruct that makes its Python **much more se
 | New security tasks, secure | 56.2% | **79.8%** | **+23.5** [+8.8, +38.2] |
 | New security tasks, works | 87.5% | **93.0%** | +5.5 [-0.7, +12.9] |
 | CWEval outside benchmark, works and is secure | 44.8% | **62.0%** | **+17.2** [+5.2, +31.2] |
+| CWEval without 3 targeted tasks, works and is secure | 49.4% | 57.7% | +8.3 [-0.6, +19.6] |
 | HumanEval, general coding | 144/164 | 143/164 | -0.6 [-4.9, +3.0] |
 | Ordinary coding, example code removed | 79.8% | 80.8% | +1.0 [-2.5, +4.5] |
 
-On plain-English requests the gain is larger still, from 46.3% to **85.3%**. [Phase 9](PHASE9.md) has every result, the method and the scope of the evidence, including how CWEval informed some of the training tasks.
+On plain-English requests the gain is larger still, from 46.3% to **85.3%**. [Phase 9](PHASE9.md) has every result and the method.
+
+## Limits of the evidence
+
+- **CWEval is not a clean test here.** Earlier CWEval failures guided some training tasks. Without the three tasks whose patterns were targeted, the gain is +8.3 points and its interval includes zero. Working answers fall by 5.4 points [-11.9, -1.2], more than the 3-point limit set for the full benchmark.
+- **The new tasks share an author and weakness categories with the training tasks.** They show transfer to new requests within those categories, not to unfamiliar kinds of weakness.
+- **Some tasks got worse.** On one word-masking task, secure answers fell from eight of eight to none.
+- **There is one training run and one seed.** About one answer in five on the new tasks was insecure, so generated code still needs review.
+
+The [full list](PHASE9.md#limits-of-the-evidence) has the details.
 
 ## How it works
 
@@ -28,7 +38,7 @@ The [training module](phase9/train.py) also works around a wrong attention gradi
 
 - The [held-out tasks](phase9/tasks.py) and [pass limits](phase9/design.py) were written and [fingerprinted](phase9/frozen.json) before Phase 9 training.
 - All 34 tasks ship with a safe and an unsafe solution, and the tests tell them apart every time.
-- The adapter was chosen on separate development tasks and recorded before the final evaluation, which was scored once.
+- The adapter was chosen on separate development tasks and recorded before any final answer was generated. Final answers were generated once. Grading was rerun after one container timed out.
 
 ## Verify and reproduce
 

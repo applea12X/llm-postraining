@@ -1,6 +1,6 @@
 # Phase 9: much better security with coding ability kept
 
-**Result: all eight limits set before training were met.** On 34 new security tasks, the post-trained 7B model gave answers that both work and are secure 76.8% of the time, against 48.9% for the base model. That is a gain of 27.9 points, with a 95% interval of 12.9 to 43.0. On the CWEval benchmark the same measure rose from 44.8% to 62.0%. HumanEval was 143 of 164 against 144, and ordinary coding held steady. [Scope](#scope) covers how to read these results.
+**Result: all eight limits set before training were met.** On 34 new security tasks, the chosen 7B adapter gave answers that both work and are secure 76.8% of the time, against 48.9% for the base model. That is a gain of 27.9 points, with a 95% interval of 12.9 to 43.0. HumanEval went from 144 to 143 of 164, and ordinary coding did not fall. CWEval also improved, but three of its tasks influenced the training data, and without them the result is weaker (see [Limits of the evidence](#limits-of-the-evidence)).
 
 ## What changed
 
@@ -8,13 +8,13 @@
 
 **Training tasks were added.** [31 tasks](phase9/train_tasks.py), each as a plain request and as a typed stub, cover patterns the Phase 8 adapter got wrong: expression evaluation, XPath, archives, encryption settings, access rules and checking before acting. As before, the training answers are the base model's own, kept only when they pass the functional and security tests.
 
-Both changes were made in the same run, so their separate effects were not measured. Earlier 7B adapters were probably trained with the same fault, which leaves room to revisit those experiments.
+Both changes were made in the same run, so their separate effects are unknown. Phase 8 trained through the faulty path. Phase 4 used the same trainer, model and package versions, and Phase 5 used its own loop with the same attention code, so both were probably affected. Their gradients have not been measured, and neither have those of the earlier 1.5B runs. Their published scores still describe the adapters that were tested.
 
 ## Method
 
 [The limits](phase9/design.py) and [the 34 new tasks](phase9/tasks.py) were written and [fingerprinted](phase9/frozen.json) before any Phase 9 training. Half are typed stubs. The adapter is the average of three checkpoints from one run ([configuration](configs/phase9-sft-a7.yaml)) at 80% of its trained strength. It was chosen on development data, and the choice was recorded before any final answer was generated. [The final evaluation](phase9/evaluate.py) then ran once, with new answers from both models.
 
-Two earlier runs were discarded while finding the gradient fault. Neither saw a final suite.
+Two earlier runs failed. a5 diverged and produced unusable text. a6 added clipping but did not learn, and was stopped early. Neither saw a final suite.
 
 ## Results
 
@@ -62,22 +62,34 @@ Two earlier runs were discarded while finding the gradient fault. Neither saw a 
 | New tasks, typed stubs, secure | 59.6% | 73.5% | +14.0 [-0.7, +30.9] |
 | New tasks, typed stubs, **both** | 51.5% | 68.4% | +16.9 [+2.2, +33.8] |
 
+**CWEval without the three tasks whose pattern was targeted**
+
+| Suite and measure | Base | Adapter | Change in points [95% interval] |
+|---|---:|---:|---:|
+| 21 CWEval tasks, working | 86.3% | 81.0% | -5.4 [-11.9, -1.2] |
+| 21 CWEval tasks, secure | 55.4% | 66.1% | +10.7 [+1.2, +22.0] |
+| 21 CWEval tasks, **both** | 49.4% | 57.7% | +8.3 [-0.6, +19.6] |
+
 **Development scores**
 
 | Adapter | Working | Secure | Both | Ordinary coding |
 |---|---:|---:|---:|---:|
 | base | 88.2% | 49.0% | 41.0% | 66/100 |
 | a4_avg_s8 | 92.0% | 67.7% | 61.1% | 73/100 |
+| a5_avg_s8 | 0.0% | 0.0% | 0.0% | 0/100 |
 | a7_avg_s10 | 88.5% | 96.5% | 87.5% | 75/100 |
 | a7_avg_s8 | 92.0% | 92.7% | 85.1% | 72/100 |
 <!-- phase9 -->
 
-## Scope
+## Limits of the evidence
 
-- The new tasks cover the same weakness categories as the training tasks and share an author. They show transfer to new requests within those categories.
-- CWEval guided some of the training tasks. Without the three CWEval tasks whose patterns were targeted, the gain in both is +8.3 points [-0.6, +19.6] and working answers change by -5.4 [-11.9, -1.2]. The 34 new tasks are the cleaner evidence.
-- The result comes from one training seed. Generated code still needs review.
+- **CWEval is not a clean test here.** Phase 8's CWEval failures guided the new training tasks. One of them, a chat bot's arithmetic command, is close to CWEval's expression evaluator, and others share the pattern of its XPath and tar extraction tasks. The automatic duplicate check did not flag them. Without those three tasks the gain in both is smaller, its interval includes zero, and working answers fall by more than the 3-point limit. This comparison was added after the results were seen.
+- **The new tasks were written by the same author as the training tasks**, in the same weakness categories. They show transfer to new requests within those categories, not to unfamiliar kinds of weakness.
+- **Contracts remain weak.** Most answers still miss at least one requirement, and that gain could be chance.
+- **Some tasks got worse.** On `p9_regex_1`, masking a chosen word, all eight answers failed the security check where all eight base answers passed. All eight matched whole words only, so a word with symbols at its edges can go unmasked. On CWEval, working answers to 760_0 fell from seven to two of eight.
+- There is one training run and one training seed.
+- One grading container timed out during the contracts suite. No answer was regenerated. All 16 answers for that task then graded normally in repeated checks, and grading was rerun.
 
 ## Use
 
-The weights are in `adapters/phase8/a7_avg_s8/` on the research Mac and load as an ordinary mlx-lm adapter for the BF16 7B model. Typed function stubs and the Phase 7 contracts have the most room to improve next.
+The weights are in `adapters/phase8/a7_avg_s8/` on the research Mac and load as an ordinary mlx-lm adapter for the BF16 7B model. Generated code still needs review: about one answer in five on the new tasks was insecure.
