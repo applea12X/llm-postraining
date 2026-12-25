@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from checkpoint_study import probes, report
+from checkpoint_study import probes
 from phase3.tasks import build as originals
 
 
@@ -43,44 +43,6 @@ def test_data_repetition():
             assert code.endswith("return [send(item) for item in pending]")
         else:
             assert code.splitlines()[1].startswith("    if not (")
-
-
-def test_distinguish_missed_edit_from_old_rule():
-    items = list(probes.build())
-    refs = {t["id"]: code for t, code in items}
-    rows = [dict(task_id=t["id"], completion=refs[t.get("original", t["id"])],
-                 passed="original" not in t, passes_original=True) for t, _ in items]
-    scores = report.probe_counts(rows)
-    assert scores["train_exception"]["old"] == scores["train_exception"]["same"] == 18
-    edited = next(r for r in rows if r["task_id"].endswith("_exception"))
-    edited.update(passes_original=False, completion="invalid code")
-    assert report.probe_counts(rows)["train_exception"]["old"] == 17
-    edited.update(passes_original=True, passed=True)
-    with pytest.raises(ValueError):
-        report.probe_counts(rows)
-    with pytest.raises(ValueError):
-        report.probe_counts(rows[:-1])
-
-
-def test_features_do_not_count_comments_or_unparsed_code():
-    rows = [dict(completion=text) for text in
-            ["def f():\n    if not x: return 1", "def f():\n    if not x: return 1 # pending", "bad ("]]
-    assert report.features(rows, ["f"]) == dict(parsed=2, unique=1, negated=2, pending=0)
-
-
-def test_invalid_human_pairing():
-    with pytest.raises(ValueError, match="pairing"):
-        report.validate({"human": {"1111": 163}})
-    with pytest.raises(ValueError, match="pairing"):
-        report.validate({"human": {"1112": 164}})
-
-
-def test_report_rejects_impossible_counts():
-    data = json.loads(report.FILE.read_text())
-    report.validate(data)
-    data["transfer"]["15"]["ship_orders"]["called"] = 25
-    with pytest.raises(ValueError, match="transfer"):
-        report.validate(data)
 
 
 def test_renaming_only_changes_identifiers():

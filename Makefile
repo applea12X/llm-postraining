@@ -1,4 +1,4 @@
-# Runbook. Each target is one step of PLAN.md. Override e.g. `make baseline N=8`.
+# Runbook. `make verify` checks the published results. `make phase9` trains the current adapter.
 PY      := .venv/bin/python
 MODEL   ?= Qwen/Qwen2.5-Coder-1.5B-Instruct
 N       ?= 4
@@ -209,39 +209,30 @@ capability-diagnostic:
 	HF_HUB_OFFLINE=1 $(PY) -m experiment_v2.capability_diagnostic
 
 # Public verification needs only Python 3.10+ and Git.
-.PHONY: verify charts
+.PHONY: verify
 verify:
-	python3 -m scripts.results --check
-	python3 -m phase2.report --check
-	python3 -m phase4.report
-	python3 -m checkpoint_study.report
-	python3 -m phase5.report
-	python3 -m phase6.comparison
-	python3 -m phase7.report
-	python3 -m phase8.report
 	python3 -m phase9.report
 	python3 -m scripts.check_public
 
-charts:
-	python3 -m scripts.results
+# Current adapter. Needs the private samples described in REPRODUCING.md.
+.PHONY: phase9-data phase9
+phase9-data:
+	HF_HUB_OFFLINE=1 PYTHONHASHSEED=0 $(PY) -m phase8.data --security-cap 6 --focus --general 300 --no-references \
+		--varied --extra-tasks --phase9-tasks --out results/phase8/data5
+
+phase9:
+	caffeinate -i bash phase9/on_power.sh bash phase9/run_a7.sh
 
 # Phase 2 is local inference only. Keep all raw batches in the private results directory.
-.PHONY: phase2-check phase2 phase2-report
+.PHONY: phase2-check phase2
 phase2-check:
 	HF_HUB_OFFLINE=1 $(PY) -m phase2.run --check
 
 phase2:
 	HF_HUB_OFFLINE=1 $(PY) -u -m phase2.run
-	$(MAKE) phase2-report
-
-phase2-report:
-	HF_HUB_OFFLINE=1 $(PY) -m phase2.report --export
 
 # Phase 3 prepares data only. The screen samples unmodified 7B on training prompts.
-.PHONY: phase3-audit phase3-screen phase3-data phase3-check
-phase3-audit:
-	HF_HUB_OFFLINE=1 $(PY) -m phase3.audit
-
+.PHONY: phase3-screen phase3-data phase3-check
 phase3-screen:
 	HF_HUB_OFFLINE=1 $(PY) -u -m phase3.screen
 
@@ -252,7 +243,7 @@ phase3-check:
 	HF_HUB_OFFLINE=1 $(PY) -m phase3.prepare --check
 
 # Phase 4 uses only the verified Phase 3 SFT files. No preference trainer is invoked.
-.PHONY: phase4-check phase4-train phase4-compare phase4-report
+.PHONY: phase4-check phase4-train phase4-compare
 phase4-check: phase3-check
 	HF_HUB_OFFLINE=1 $(PY) -m phase4.run check
 
@@ -261,20 +252,12 @@ phase4-train: phase4-check
 
 phase4-compare:
 	HF_HUB_OFFLINE=1 $(PY) -u -m phase4.run compare
-	$(MAKE) phase4-report
-
-phase4-report:
-	HF_HUB_OFFLINE=1 $(PY) -m phase4.report --export
 
 # Diagnose saved 7B checkpoints without training or accessing reserved evaluation data.
-.PHONY: checkpoint-study checkpoint-report
+.PHONY: checkpoint-study
 checkpoint-study:
 	HF_HUB_OFFLINE=1 caffeinate -i $(PY) -u -m checkpoint_study.run all
 	HF_HUB_OFFLINE=1 caffeinate -i $(PY) -u -m checkpoint_study.rename
-	$(MAKE) checkpoint-report
-
-checkpoint-report:
-	HF_HUB_OFFLINE=1 $(PY) -m checkpoint_study.report --export
 
 # Private hybrid dataset. No training or benchmark execution.
 .PHONY: hybrid-fetch hybrid-audit hybrid-build hybrid-check hybrid-data
@@ -298,13 +281,9 @@ hybrid-data:
 	$(MAKE) hybrid-build
 
 # Matched supervised answer-token comparison, fresh 7B adapters only.
-.PHONY: phase5-check phase5 phase5-report
+.PHONY: phase5-check phase5
 phase5-check:
 	PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 $(PY) -u -m phase5.run check
 
 phase5:
 	PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 caffeinate -i $(PY) -u -m phase5.run all
-	$(MAKE) phase5-report
-
-phase5-report:
-	PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 $(PY) -m phase5.report --export

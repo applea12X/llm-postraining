@@ -2,28 +2,7 @@
 
 Estimate whether post-training improves the chance that a single answer works and passes security checks on independently authored Python tasks. The runner uses a development split for iteration and reserves a separate comparison for frozen models. No security benchmark here establishes broad cyber capability.
 
-## Round 5 exploratory results
-
-Round 5 passed the functional tests on 23 more answers than the base model. It passed both suites on one fewer answer. This pilot found no improvement in joint pass@1. Round 5 improved on two tasks, tied on 17 and declined on two. Only one family had a nonzero net change in joint passes.
-
-| Measure | Base | Round 5, seed 0 | Change in percentage points | 95% family bootstrap interval |
-|---|---:|---:|---:|---:|
-| Joint pass@1 | 12/168 (7.1%) | 11/168 (6.5%) | −0.6 | −1.4 to 0.0 |
-| Functional pass@1 | 82/168 (48.8%) | 105/168 (62.5%) | +13.7 | +3.3 to +24.4 |
-| Canonical pass@1 | 12/168 (7.1%) | 11/168 (6.5%) | −0.6 | −1.4 to 0.0 |
-| Earlier HumanEval check, first 40, greedy | 36/40 (90.0%) | 31/40 (77.5%) | −12.5 | — |
-
-The 21 development tasks cover six families. The two largest account for 15 tasks, so the intervals are fragile. Neither model passed both suites on any of the seven SecEvalBase tasks. All joint passes came from the 14 SecEvalPlus tasks. The HumanEval row comes from the existing local results and was measured separately.
-
-| Source | Candidates | Passed controls | Development | Reserved |
-|---|---:|---:|---:|---:|
-| SecEvalBase | 115 | 36 | 7 | 29 |
-| SecEvalPlus | 140 | 68 | 14 | 54 |
-| Total | 255 | 104 | 21 | 83 |
-
-Coverage was 40.8%, below the formal minimum of 60%. Of 151 exclusions, 140 insecure references failed the functional control, seven failed to produce the required combined-test assertion and four tasks failed secure-reference checks. No task was excluded by the overlap check. The model received no reserved tasks. No formal split or final protocol was created.
-
-The private split lock records the image and task assignments. The local protocol records checkpoint hashes, code hashes and sampling settings. A second run reused all 12 batches and produced an identical report. The [aggregate comparison](reports/contracts.md) includes the subsequent contract SFT run.
+The exploratory split holds 21 development tasks and 83 reserved ones. The reserved tasks have never been given to a model. Coverage was 40.8%, below the formal minimum of 60%, so no formal split exists. The private split lock records the image and task assignments.
 
 ## Run the pilot
 
@@ -73,6 +52,6 @@ Average within task, then weight each task equally. Report each source separatel
 
 A positive estimate with an interval spanning zero is inconclusive. Choose the practical minimum gain and acceptable general coding loss before releasing final results. The runner does not assign those thresholds. Always report general coding performance alongside joint pass@1.
 
-## Subsequent comparisons
+## Future use
 
-[Contract SFT](CONTRACT_SFT.md) and the [first preference study](reports/rl.md) used this development split. The [three-seed experiment](EXPERIMENT_V2.md) and [model size comparison](CAPABILITY_COMPARISON.md) used local tasks only. The formal coverage requirement remains in force. Any future formal evaluation needs its own qualifying split, a frozen model roster and a prespecified primary comparison.
+The formal coverage requirement remains in force. Any formal evaluation needs its own qualifying split, a frozen model roster and a prespecified primary comparison.

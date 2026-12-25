@@ -7,7 +7,7 @@ import pytest
 from grader import sandbox
 from grader.grade import grade_batch
 from phase2.tasks import build as prior
-from phase3 import audit, checks, prepare, screen
+from phase3 import checks, prepare, screen
 from phase3.tasks import build
 
 
@@ -66,21 +66,6 @@ def test_controls_match_exact_failure_types():
     altered[0]["unit"] = "timeout"
     with pytest.raises(ValueError, match="Unexpected control"):
         checks.validate_grades(items, altered)
-
-
-def test_replay_finds_late_callback_and_separate_error():
-    src = audit.probe("visit", True, [((0,), ValueError), ((1,), None), ((2,), KeyError)])
-    code = """def visit(n, record):
-    if n == 0:
-        raise TypeError
-    record(n)
-    if n == 2:
-        raise KeyError
-    return None
-"""
-    status, log = sandbox.run_test(code, src)
-    assert status == "pass"
-    assert "P3CHECK X0P1P1" in log
 
 
 def test_receipt_and_missing_grade_rejected():

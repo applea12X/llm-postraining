@@ -1,6 +1,6 @@
 # Hybrid 7B training data
 
-**Data preparation for the [Phase 5 comparison](PHASE5.md).** The [checkpoint study](CHECKPOINT_STUDY.md) found that a late adapter sometimes kept the old boundary after a requirement changed. The new examples pair contrasting rules, mix in independently sourced Python tasks, and retain source and repository identifiers for ablations.
+**Data preparation for the earlier Phase 5 comparison.** A checkpoint study found that a late adapter sometimes kept the old boundary after a requirement changed. The new examples pair contrasting rules, mix in independently sourced Python tasks, and retain source and repository identifiers for ablations.
 
 ## Selected examples
 

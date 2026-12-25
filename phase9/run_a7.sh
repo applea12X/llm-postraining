@@ -1,6 +1,6 @@
 #!/bin/bash
 # Train adapter a7 on data5 with the attention-gradient fix, clipping and a lower peak rate, then score averaged checkpoints on
-# development data. phase9/train.py stops the run if the loss jumps. run_a5.sh has the data command.
+# development data. phase9/train.py stops the run if the loss jumps. Build data5 first with `make phase9-data`.
 set -e
 export HF_HUB_OFFLINE=1 PYTHONHASHSEED=0
 R=results/phase8; A=adapters/phase8; M=$(.venv/bin/python -c "from experiment_v2.capability import snapshot; print(snapshot('7B'))")

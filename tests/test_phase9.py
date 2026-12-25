@@ -59,3 +59,13 @@ def test_explicit_mask_replaces_the_causal_shortcut():
     assert call(q, q, q, None, 1.0, "causal").tolist() == [[True, False, False], [True, True, False], [True]*3]
     with pytest.raises(ValueError):
         call(q, q, q, object(), 1.0, "causal")
+
+
+def test_strip_removes_only_example_code():
+    from phase8 import strip_check
+    src = "```python\nimport os\nLIMIT = 3\ndef f(x):\n    print(x)\n    return x\nn = int(input())\nprint(f(n))\n```"
+    out = strip_check.strip(src)
+    assert "input()" not in out and "print(f(n))" not in out
+    assert "import os" in out and "LIMIT = 3" in out and "print(x)" in out
+    for clean in ("```python\ndef f():\n    return 1\n```", "```python\ndef f(:\n```"):
+        assert strip_check.strip(clean) == clean

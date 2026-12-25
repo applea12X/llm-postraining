@@ -30,10 +30,7 @@ def check():
     for name in sorted(visible):
         if not Path(name).is_file() or Path(name).is_symlink():
             errors.append(f"Missing or symlinked file: {name}")
-        if name.startswith("reports/") and name not in {
-            "reports/capability.md", "reports/contracts.md", "reports/rl.md", "reports/v2.md",
-            "reports/families.csv", "reports/sensitivity.csv", "reports/capability.svg", "reports/sensitivity.svg",
-        }:
+        if name.startswith("reports/"):
             errors.append(f"Unreviewed report path: {name}")
     errors.extend(broken_links(visible))
     if errors:
