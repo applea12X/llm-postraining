@@ -10,7 +10,7 @@ Run from the root of a Git checkout with Python 3.10 or later, Git and Make.
 make verify
 ```
 
-The [verification target](Makefile) runs the original results checks, the Phase 2, Phase 4, checkpoint and Phase 5 report checks, and the publication checks. These require only the Python standard library and Git. Use `make charts` to regenerate the original marked tables and both SVG files. The [research handoff](HANDOFF.md) lists the private inputs needed for deeper analysis.
+The [verification target](Makefile) runs the original results checks, the Phase 2, Phase 4, checkpoint, Phase 5, Phase 6, Phase 7, Phase 8 and Phase 9 report checks, and the publication checks. These require only the Python standard library and Git. Use `make charts` to regenerate the original marked tables and both SVG files. The [research handoff](HANDOFF.md) lists the private inputs needed for deeper analysis.
 
 | Input | Unit of observation | What the check verifies |
 |---|---|---|
@@ -20,6 +20,9 @@ The [verification target](Makefile) runs the original results checks, the Phase 
 | [Phase 2](phase2/family_counts.csv) and [Phase 4](phase4/family_counts.csv) | Condition × seed × operation | Per-operation counts, paired comparisons and callback summaries |
 | [Checkpoint study](checkpoint_study/counts.json) | Checkpoint × task group | Paired outcomes, edited requirements and transfer summaries |
 | [Phase 5](phase5/counts.json) | Condition × seed × operation and paired HumanEval outcomes | Matched budgets, score tables, paired intervals and validation summaries |
+| [Phase 7](phase7/counts.json) | Condition × seed × operation and paired HumanEval outcomes | Frozen source fingerprint, count consistency, score tables, paired intervals and the selection decision |
+| [Phase 8](phase8/counts.json) | Condition × task counts and paired general-coding outcomes | Count consistency, score tables, paired intervals and the limits set before training |
+| [Phase 9](phase9/counts.json) | Condition × task counts and paired general-coding outcomes | Count consistency, score tables, paired intervals, the limits set before training and the CWEval sensitivity check |
 | [Publication checks](scripts/check_public.py) | Git-visible path | Local Markdown targets, reviewed report paths and tracked files matching ignore rules |
 
 For the original 12-family suite, divide passes by draws for each family and seed. Average the 36 resulting fractions per condition. The same prompts and eight samples per prompt are used for each seed. For example, frozen SFT has 290 joint passes in 648 draws and a family mean of 42.13%. The three families with three prompts each have more weight in the pooled fraction. Differences use unrounded rates.

@@ -1,0 +1,19 @@
+# Low learning rate, prompt masked, base model's own answers as targets. See phase8/data.py.
+train: true
+fine_tune_type: lora
+mask_prompt: true
+num_layers: 16
+batch_size: 2
+grad_accumulation_steps: 2
+grad_checkpoint: true
+learning_rate: 2.0e-5
+steps_per_report: 20
+steps_per_eval: 250
+val_batches: -1
+save_every: 250
+max_seq_length: 800
+seed: 0
+lora_parameters:
+  rank: 16
+  scale: 10.0
+  dropout: 0.0

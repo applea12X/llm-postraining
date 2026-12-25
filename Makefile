@@ -216,6 +216,10 @@ verify:
 	python3 -m phase4.report
 	python3 -m checkpoint_study.report
 	python3 -m phase5.report
+	python3 -m phase6.comparison
+	python3 -m phase7.report
+	python3 -m phase8.report
+	python3 -m phase9.report
 	python3 -m scripts.check_public
 
 charts:

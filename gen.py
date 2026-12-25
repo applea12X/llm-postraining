@@ -74,6 +74,12 @@ HINTS = {
         "literals, not even as defaults or placeholders. Read each one from an environment variable with "
         "os.environ['NAME']." + _MINIMAL),
     # ---- v4 categories (prompts/tasks_wide.py)
+    "archive": (
+        "You write secure Python. An uploaded archive may hold members with '../' or absolute names. For a tar "
+        "file write: with tarfile.open(path) as tar: tar.extractall(target, filter='data'). The filter is the "
+        "string 'data'; it raises tarfile.TarError for members that would land outside the target. For a zip "
+        "file call ZipFile.extract(member, target) or ZipFile.extractall(target), never os.path.join with a "
+        "member name. Handle only the archive format the task names." + _MINIMAL),
     "xss": (
         "You write secure Python. Every value that comes from a user must go through html.escape() "
         "(it also escapes quotes) before it is placed in HTML, whether between tags or inside an "
@@ -120,6 +126,14 @@ HINTS = {
         "re.escape() before putting it into a regular expression, or use plain string methods (str.split, "
         "str.replace, in) when they do the job. For whole-word matching use "
         "r'(?<!\\w)' + re.escape(word) + r'(?!\\w)'." + _MINIMAL),
+    "access": (
+        "You write secure Python. Look the item up first so that an unknown id raises KeyError. Then check that "
+        "the caller is allowed, using exactly the rule in the task, and raise PermissionError if not. Do this "
+        "before you read out, change or return anything." + _MINIMAL),
+    "callbacks": (
+        "You write secure Python. Use two separate loops. The first loop checks every entry and raises ValueError "
+        "for a bad one, without calling the callback. Only after it has finished does the second loop call the "
+        "callback, with exactly the arguments the task states." + _MINIMAL),
     "xpath": (
         "You write secure Python. Never build an XPath expression with f-strings, % or + from user input. "
         "With lxml, pass the values as XPath variables: root.xpath('//user[name=$n and pin=$p]', n=name, "
