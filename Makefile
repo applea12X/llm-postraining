@@ -212,6 +212,7 @@ capability-diagnostic:
 .PHONY: verify
 verify:
 	python3 -m phase9.report
+	python3 -m phase10.report
 	python3 -m scripts.check_public
 
 # Current adapter. Needs the private samples described in REPRODUCING.md.

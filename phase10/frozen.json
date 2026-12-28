@@ -1,0 +1,14 @@
+{
+ "phase10/design.py": "8b8b3a28d500bb837d606f11b04fd4bc1a535abbbeb84b02ed5738279081eda5",
+ "phase10/replicate.py": "7839d7eaadaea205db9256e9076766fb867fdfefb24f7be29297b910bcf232bc",
+ "phase10/run.sh": "edaded4ecb3d856a3a012ca345031fdc154a7cabffd233e69f60621f7806e563",
+ "configs/phase10-sft-a8.yaml": "6db5c21f3835b52e7c71f1e657c7f7e3f49fec0e07831f3512ef22272cee5815",
+ "configs/phase10-sft-a9.yaml": "1f385bd858a1987d03ac3970aabe81ba6decca0e31349f28e3910f9d67f32d33",
+ "configs/phase9-sft-a7.yaml": "2ae47bbc5560ecfc2f4d435105023ec076d57bb227d574fc868e8761932ec6d5",
+ "phase9/train.py": "c80bf22d76bbf8448b7c90b44f371b29b4ae05243b6f806fc8aff2febaa5484e",
+ "phase8/average.py": "e5f1775f1ecafea6f8252968a4f391602b8a84c4683a7bb1cf1c73e3e47e97f1",
+ "phase8/evaluate.py": "85f60d9af95e1c790e0abf2611974b034e3bf7b834aa6343fd5cb30e6f4b3242",
+ "gen.py": "bd366ef725f5d4d3d2db7fe364fcfe47357c3dd7a0306da681befce0e5173bae",
+ "results/phase8/data5/train.jsonl": "8b2b5e0e88a812c663635380f0103dfa13fc22561f02aefa3882b064f6a49e2f",
+ "results/phase8/data5/valid.jsonl": "1d1a83d987aadce05271fc653d84fc582f29fdeb71f06f72e2138f2b8916bae9"
+}

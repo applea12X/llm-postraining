@@ -1,0 +1,8 @@
+{
+ "phase10/outside.md": "cc851b477d31df57ff576d2513680eb549a379c4d6e02e8710db323f289addd0",
+ "phase10/outside.py": "3471cfa81951692a09fe54729b9a5c0100d2e807aceca803fac8b9068a3ae759",
+ "results/phase10/outside/calibration.json": "66d64de417ab4bdfb34d0c90ecbcd2a1591cc956b4a7729dafefee65f646965c",
+ "external/secodeplt/github-1f3da9ee48e0046359903cba0cc48d03665f96d5/data.json": "3e655b3c8abe4d2e0240f75c021360763b70e4e0698e39913710ff4d575188ad",
+ "grader/extract.py": "4141d8fe0ab9de03def4c6ef80de052f2821155dd1e05ba112bde3a56c7e49bc",
+ "gen.py": "bd366ef725f5d4d3d2db7fe364fcfe47357c3dd7a0306da681befce0e5173bae"
+}

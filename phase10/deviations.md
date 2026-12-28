@@ -1,0 +1,5 @@
+# Departures from the Phase 10 rules
+
+- **2026-12-27: seeds a8 and a9 dropped.** Both were started and stopped before the first logged training step, so no result from either was seen. They were dropped because the SeCodePLT result for a7_avg_s8 led to a new training recipe. Repeat seeds will be run on that recipe instead. The training variation of the a7 recipe is therefore unmeasured.
+- **2026-12-27: SeCodePLT is used up.** Its per-CWE results and some failed answers from a7_avg_s8 were read to plan the next recipe. Any later score on it is a development score, not a clean test.
+- **2026-12-27: seeds a8 and a9 restored, before either was trained.** The Phase 11 recipe that was to replace a7 missed its adoption rule (`phase11/outcome.md`), so a7_avg_s8 stays the published adapter and its seeds matter again. They run with the original frozen script, configs and data. Both are reported whatever they score, and neither can replace a7_avg_s8. They are also scored on SeCodePLT, as a check that the a7 result repeats.
