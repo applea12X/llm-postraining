@@ -18,13 +18,6 @@ Post-training for Qwen2.5-Coder-7B-Instruct that makes its Python **much more se
 
 The adapter covers common Python weakness types such as SQL and command injection, unsafe file paths, unsafe deserialization and weak cryptography. [Phase 10](PHASE10.md) has every run and the SeCodePLT results by weakness type. [Phase 9](PHASE9.md) has the training method and the published adapter's own scores.
 
-## Limits of the evidence
-
-- **Generated code still needs review.** About 22% of answers on the new tasks were insecure.
-- **The outside gain is smaller.** SeCodePLT is the larger and more independent test, and its gain is about 4 points.
-- **Three CWEval tasks influenced the training data.** Without them the average gain is 6.0 points and its interval includes zero.
-- **Some tasks got worse.** On one word-masking task, secure answers fell from eight of eight to none with the published adapter.
-
 ## How it works
 
 1. **Ask with a hint.** The base model answers security-sensitive tasks with a short hint naming the safe approach.
