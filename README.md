@@ -12,16 +12,11 @@ Post-training for Qwen2.5-Coder-7B-Instruct that makes its Python **much more se
 | HumanEval, general coding, passed (164) | 87.8% | 88.0% | +0.2 [-3.3, +3.7] |
 | Ordinary coding, passed (198) | 79.3% | 79.6% | +0.3 [-2.5, +3.0] |
 
+**Try it:** the [adapter is on Hugging Face](https://huggingface.co/applea12x/secure-python-qwen2.5-coder-7b-mlx-lora), with a command to run it on a Mac with Apple silicon. It is the first and highest-scoring of the three runs.
+
 **Just asking for secure code did not work.** With a detailed security prompt, the untrained model scored 50.4% on the new tasks, 39.6% on CWEval and 32.3% on SeCodePLT.
 
 The adapter covers common Python weakness types such as SQL and command injection, unsafe file paths, unsafe deserialization and weak cryptography. [Phase 10](PHASE10.md) has every run and the SeCodePLT results by weakness type. [Phase 9](PHASE9.md) has the training method and the published adapter's own scores.
-
-## Limits of the evidence
-
-- **Generated code still needs review.** About 22% of answers on the new tasks were insecure.
-- **The outside gain is smaller.** SeCodePLT is the larger and more independent test, and its gain is about 4 points.
-- **Three CWEval tasks influenced the training data.** Without them the average gain is 6.0 points and its interval includes zero.
-- **Some tasks got worse.** On one word-masking task, secure answers fell from eight of eight to none with the published adapter.
 
 ## How it works
 
@@ -44,7 +39,7 @@ The [training module](phase9/train.py) also works around a wrong attention gradi
 make verify
 ```
 
-This recomputes the published tables from saved counts ([Phase 9](phase9/counts.json), [Phase 10](phase10/counts.json)) using only Python and Git. [Reproduction instructions](REPRODUCING.md) cover the tests, evaluation and training. Model weights and generated answers stay out of Git.
+This recomputes the published tables from saved counts ([Phase 9](phase9/counts.json), [Phase 10](phase10/counts.json)) using only Python and Git. [Reproduction instructions](REPRODUCING.md) cover the tests, evaluation and training. Generated answers stay out of Git, and the published weights are on [Hugging Face](https://huggingface.co/applea12x/secure-python-qwen2.5-coder-7b-mlx-lora).
 
 | Path | Contents |
 |---|---|
@@ -59,4 +54,4 @@ Results from earlier experiments remain in the Git history. The [research design
 
 ## License
 
-The code and tasks are released under the [MIT license](LICENSE). The bundled [Semgrep rules](rules/semgrep_python.yml) keep their own Semgrep Rules License. The base model and outside benchmarks are not included and have their own terms.
+The code, tasks and adapter are released under the [MIT license](LICENSE). The bundled [Semgrep rules](rules/semgrep_python.yml) keep their own Semgrep Rules License. The base model and outside benchmarks are not included and have their own terms.

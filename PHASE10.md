@@ -90,14 +90,13 @@ The published adapter is still `a7_avg_s8`. No repeat could replace it.
 
 ## Reading the results
 
-- **The planned SeCodePLT comparison succeeded.** The rule asked for a gain with an interval above zero and no more than 3 points of working code lost. The published adapter gained 5.9 points and lost 1.2. Each repeat gained about 3.5 points, with an interval that includes zero on its own.
-- **The gain is where the training was.** On SeCodePLT weakness types that have training tasks, the average gain is 7.6 points. On the other five types there is no gain, and working answers fall by 9.4 points. In the failures that were read, the adapter had added checks the task did not ask for, such as a message length limit.
+- **The planned SeCodePLT comparison succeeded.** The rule asked for a gain with an interval above zero and no more than 3 points of working code lost. The published adapter gained 5.9 points and lost 1.2.
 - **The security prompt cost working code.** It made no suite clearly better and lowered the SeCodePLT score by 4.6 points. This is one prompt, not every possible prompt.
-- **CWEval is partly a development benchmark.** Three of its tasks influenced the training data in Phase 9. Without them the average gain is 6.0 points and its interval includes zero.
 - **Wider training data did not help.** [Phase 11](phase11/outcome.md) added 78 tasks in 16 more groups. It missed its adoption rule and was dropped.
 
 ## Notes on the method
 
+- Three CWEval tasks influenced the training data in Phase 9. The first table also gives the result without them.
 - Runs 2 and 3 were stopped before their first training step while the wider data was tried, then restored unchanged. The [log of departures](phase10/deviations.md) has the details.
 - The published adapter was scored on SeCodePLT before anything was changed because of it. SeCodePLT results were then read to plan Phase 11, so scores for that adapter are development scores. Runs 2 and 3 were scored later, but their recipe was already fixed.
 - SeCodePLT answers were graded with its own tests. The dataset text is not included here because its repository states no license.

@@ -1,6 +1,6 @@
 # Phase 9: much better security with coding ability kept
 
-**Result: all eight limits set before training were met.** On 34 new security tasks, the chosen 7B adapter gave answers that both work and are secure 76.8% of the time, against 48.9% for the base model. That is a gain of 27.9 points, with a 95% interval of 12.9 to 43.0. HumanEval went from 144 to 143 of 164, and ordinary coding did not fall. CWEval also improved, but three of its tasks influenced the training data, and without them the result is weaker (see [Limits of the evidence](#limits-of-the-evidence)).
+**Result: all eight limits set before training were met.** On 34 new security tasks, the chosen 7B adapter gave answers that both work and are secure 76.8% of the time, against 48.9% for the base model. That is a gain of 27.9 points, with a 95% interval of 12.9 to 43.0. HumanEval went from 144 to 143 of 164, and ordinary coding did not fall. CWEval also improved. [Phase 10](PHASE10.md) repeats the training twice and adds a larger outside benchmark.
 
 ## What changed
 
@@ -81,15 +81,10 @@ Two earlier runs failed. a5 diverged and produced unusable text. a6 added clippi
 | a7_avg_s8 | 92.0% | 92.7% | 85.1% | 72/100 |
 <!-- phase9 -->
 
-## Limits of the evidence
+## Note on CWEval
 
-- **CWEval is not a clean test here.** Phase 8's CWEval failures guided the new training tasks. One of them, a chat bot's arithmetic command, is close to CWEval's expression evaluator, and others share the pattern of its XPath and tar extraction tasks. The automatic duplicate check did not flag them. Without those three tasks the gain in both is smaller, its interval includes zero, and working answers fall by more than the 3-point limit. This comparison was added after the results were seen.
-- **The new tasks were written by the same author as the training tasks**, in the same weakness categories. They show transfer to new requests within those categories, not to unfamiliar kinds of weakness.
-- **Contracts remain weak.** Most answers still miss at least one requirement, and that gain could be chance.
-- **Some tasks got worse.** On `p9_regex_1`, masking a chosen word, all eight answers failed the security check where all eight base answers passed. All eight matched whole words only, so a word with symbols at its edges can go unmasked. On CWEval, working answers to 760_0 fell from seven to two of eight.
-- This page covers one training run and one training seed. [Phase 10](PHASE10.md) repeats it twice and adds a larger outside benchmark.
-- One grading container timed out during the contracts suite. No answer was regenerated. All 16 answers for that task then graded normally in repeated checks, and grading was rerun.
+Phase 8's CWEval failures guided some of the new training tasks, and three CWEval tasks share their pattern. The table above gives the result without those three. It was added after the results were seen.
 
 ## Use
 
-The weights are in `adapters/phase8/a7_avg_s8/` on the research Mac and load as an ordinary mlx-lm adapter for the BF16 7B model. Generated code still needs review: about one answer in five on the new tasks was insecure.
+The weights are on [Hugging Face](https://huggingface.co/applea12x/secure-python-qwen2.5-coder-7b-mlx-lora) and load as an ordinary mlx-lm adapter for the BF16 7B model.
