@@ -50,6 +50,8 @@ This needs the 7B snapshot above, the Docker image `codesec-eval:phase1` (`make 
 3. Train, average checkpoints and generate development answers with `make phase9`, about 3.5 hours on an M3 Pro. Train only through [phase9/train.py](phase9/train.py), which corrects the attention gradient.
 4. Score the final suites once with [phase9/evaluate.py](phase9/evaluate.py), using `select`, `gen` and `report` in that order.
 
+5. For the repeat runs and the security-prompt comparison, run [phase10/run.sh](phase10/run.sh), then [phase10/outside.py](phase10/outside.py) for SeCodePLT. It needs the authors' data file, whose revision is in [the rules](phase10/outside.md).
+
 Sampling can differ across hardware and library versions, so a rerun will not reproduce the weights exactly.
 
 ## Publication boundary

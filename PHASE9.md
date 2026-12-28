@@ -87,7 +87,7 @@ Two earlier runs failed. a5 diverged and produced unusable text. a6 added clippi
 - **The new tasks were written by the same author as the training tasks**, in the same weakness categories. They show transfer to new requests within those categories, not to unfamiliar kinds of weakness.
 - **Contracts remain weak.** Most answers still miss at least one requirement, and that gain could be chance.
 - **Some tasks got worse.** On `p9_regex_1`, masking a chosen word, all eight answers failed the security check where all eight base answers passed. All eight matched whole words only, so a word with symbols at its edges can go unmasked. On CWEval, working answers to 760_0 fell from seven to two of eight.
-- There is one training run and one training seed.
+- This page covers one training run and one training seed. [Phase 10](PHASE10.md) repeats it twice and adds a larger outside benchmark.
 - One grading container timed out during the contracts suite. No answer was regenerated. All 16 answers for that task then graded normally in repeated checks, and grading was rerun.
 
 ## Use

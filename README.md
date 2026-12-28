@@ -2,28 +2,26 @@
 
 Post-training for Qwen2.5-Coder-7B-Instruct that makes its Python **much more secure without giving up coding ability**. It runs on a single Mac, and the training answers come from the model itself.
 
-**On 34 new tasks that never mention security, answers that both work and are secure rose from 48.9% to 76.8%.** General coding held steady, and all eight limits set before training were met.
+**On 34 new tasks that never mention security, answers that both work and are secure rose from 48.9% to 73.4%, averaged over three separate training runs.** Every run met all eight limits set before training, and general coding held steady.
 
-| Final evaluation | Base 7B | Post-trained 7B | Change in points [95% interval] |
+| Works and is secure, unless noted | Base 7B | Post-trained, average of 3 runs | Change in points [95% interval] |
 |---|---:|---:|---:|
-| **New security tasks, works and is secure** | 48.9% | **76.8%** | **+27.9** [+12.9, +43.0] |
-| New security tasks, secure | 56.2% | **79.8%** | **+23.5** [+8.8, +38.2] |
-| New security tasks, works | 87.5% | **93.0%** | +5.5 [-0.7, +12.9] |
-| CWEval outside benchmark, works and is secure | 44.8% | **62.0%** | **+17.2** [+5.2, +31.2] |
-| CWEval without 3 targeted tasks, works and is secure | 49.4% | 57.7% | +8.3 [-0.6, +19.6] |
-| HumanEval, general coding | 144/164 | 143/164 | -0.6 [-4.9, +3.0] |
-| Ordinary coding, example code removed | 79.8% | 80.8% | +1.0 [-2.5, +4.5] |
+| **New security tasks** (34) | 48.9% | **73.4%** | **+24.5** [+10.2, +39.0] |
+| CWEval, outside benchmark (24) | 44.8% | **59.4%** | **+14.6** [+4.3, +26.7] |
+| SeCodePLT, outside benchmark (866) | 36.9% | **41.3%** | **+4.3** [+0.6, +8.1] |
+| HumanEval, general coding, passed (164) | 87.8% | 88.0% | +0.2 [-3.3, +3.7] |
+| Ordinary coding, passed (198) | 79.3% | 79.6% | +0.3 [-2.5, +3.0] |
 
-On plain-English requests the gain is larger still, from 46.3% to **85.3%**. [Phase 9](PHASE9.md) has every result and the method.
+**Just asking for secure code did not work.** With a detailed security prompt, the untrained model scored 50.4% on the new tasks, 39.6% on CWEval and 32.3% on SeCodePLT.
+
+The adapter covers common Python weakness types such as SQL and command injection, unsafe file paths, unsafe deserialization and weak cryptography. [Phase 10](PHASE10.md) has every run and the SeCodePLT results by weakness type. [Phase 9](PHASE9.md) has the training method and the published adapter's own scores.
 
 ## Limits of the evidence
 
-- **CWEval is not a clean test here.** Earlier CWEval failures guided some training tasks. Without the three tasks whose patterns were targeted, the gain is +8.3 points and its interval includes zero. Working answers fall by 5.4 points [-11.9, -1.2], more than the 3-point limit set for the full benchmark.
-- **The new tasks share an author and weakness categories with the training tasks.** They show transfer to new requests within those categories, not to unfamiliar kinds of weakness.
-- **Some tasks got worse.** On one word-masking task, secure answers fell from eight of eight to none.
-- **There is one training run and one seed.** About one answer in five on the new tasks was insecure, so generated code still needs review.
-
-The [full list](PHASE9.md#limits-of-the-evidence) has the details.
+- **Generated code still needs review.** About 22% of answers on the new tasks were insecure.
+- **The outside gain is smaller.** SeCodePLT is the larger and more independent test, and its gain is about 4 points.
+- **Three CWEval tasks influenced the training data.** Without them the average gain is 6.0 points and its interval includes zero.
+- **Some tasks got worse.** On one word-masking task, secure answers fell from eight of eight to none with the published adapter.
 
 ## How it works
 
@@ -46,13 +44,19 @@ The [training module](phase9/train.py) also works around a wrong attention gradi
 make verify
 ```
 
-This recomputes the published tables from [saved counts](phase9/counts.json) using only Python and Git. [Reproduction instructions](REPRODUCING.md) cover the tests, evaluation and training. Model weights and generated answers stay out of Git.
+This recomputes the published tables from saved counts ([Phase 9](phase9/counts.json), [Phase 10](phase10/counts.json)) using only Python and Git. [Reproduction instructions](REPRODUCING.md) cover the tests, evaluation and training. Model weights and generated answers stay out of Git.
 
 | Path | Contents |
 |---|---|
 | [phase9/](phase9/train.py) | Current training module, tasks, evaluation and counts |
+| [phase10/](phase10/report.py) | Repeat runs, SeCodePLT scoring, security-prompt comparison and counts |
+| [phase11/](phase11/outcome.md) | Wider training data, tried and not adopted |
 | [phase8/](phase8/data.py) | Training-data builder, checkpoint averaging and development scoring |
 | [grader/](grader/grade.py), [codesec/](codesec/runner.py) | Functional, security and static checks, and isolated Docker execution |
 | [prompts/](prompts/tasks_src.py), [phase2/](phase2/tasks.py) to [phase7/](phase7/tasks.py), [hybrid/](hybrid/checks.py) | Earlier tasks and tools the current pipeline builds on |
 
 Results from earlier experiments remain in the Git history. The [research design](PLAN.md) explains what the grader measures.
+
+## License
+
+The code and tasks are released under the [MIT license](LICENSE). The bundled [Semgrep rules](rules/semgrep_python.yml) keep their own Semgrep Rules License. The base model and outside benchmarks are not included and have their own terms.
